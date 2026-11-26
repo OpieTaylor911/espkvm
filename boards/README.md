@@ -1,6 +1,6 @@
 # Board targets
 
-ESP-KVM is built per board (separate binaries), not as one universal image: the
+K7BATKVM-Secure is built per board (separate binaries), not as one universal image: the
 ESP32-P4 rev <3.0 and >=3.0 families are mutually exclusive build targets, and
 the fps-relevant H.264 RGB path is a compile-time choice tied to the minimum chip
 revision.
@@ -28,7 +28,7 @@ both 4 MB). Chip target rev <3.0.
 ## Waveshare ESP32-P4-WIFI6 (chip rev v1.3, 32 MB flash)
 
 The WiFi-only SKU uses its onboard ESP32-C6 over SDIO and opens its own setup
-hotspot on a fresh ESP-KVM install:
+hotspot on a fresh K7BATKVM-Secure install:
 
 ```
 idf.py -B build.waveshare_wifi6 \
@@ -80,7 +80,7 @@ overlay if a given board differs.
 These two boards have a build target configured entirely from their datasheets -
 each carries an ESP32-P4, a MIPI-CSI connector, USB OTG-HS, IP101 Ethernet and an
 onboard ESP32-C6 (same SDIO wiring as the Function EV), so in theory they should
-work. **Nobody has run ESP-KVM on either yet.** A few pins - the RMII data lines,
+work. **Nobody has run K7BATKVM-Secure on either yet.** A few pins - the RMII data lines,
 the microSD lines, the BOOT button, and the chip revision - are only a
 best-guess from the reference design and are marked `CONFIRM` in the overlays;
 they may need correcting from the board schematic. Reports from anyone with the
@@ -302,7 +302,7 @@ ESP32-C5 for Wi-Fi (Mini W), a microSD slot, a 240x240 ST7789 screen and two
 buttons. Every pin comes from JetKVM's open firmware (github.com/jetkvm/mini);
 the details are in the two overlays. The screen comes on from the first boot.
 
-The stock firmware only takes GPG-signed updates, so ESP-KVM goes on over USB:
+The stock firmware only takes GPG-signed updates, so K7BATKVM-Secure goes on over USB:
 
 1. In JetKVM's own web interface, Settings, Advanced, turn on "USB Debugging"
    and restart. Without it the stock firmware disconnects the USB Serial/JTAG
@@ -315,7 +315,7 @@ The stock firmware only takes GPG-signed updates, so ESP-KVM goes on over USB:
    `esptool.py read_flash 0 0x1000000 jetkvm-mini.bin`. It keeps the device's
    own settings. JetKVM also publishes a recovery image per model
    (jetkvm.com/docs/advanced-usage/factory-reset-mini).
-5. Flash ESP-KVM over that port (the browser flasher or `idf.py flash`).
+5. Flash K7BATKVM-Secure over that port (the browser flasher or `idf.py flash`).
 
 On the Mini W the C5 keeps JetKVM's esp-hosted (2.12.3); nothing on it is
 reflashed. Whether this firmware's esp-hosted host talks to it is the first

@@ -35,7 +35,7 @@ the self-signed one first. A renewal hook can do it with no browser:
 # sign in once, then send the chain and the key as one PEM body
 curl -sk -c jar -H 'Content-Type: application/json' \
   -d '{"user":"admin","password":"..."}' https://kvm.example.com/api/v1/auth/login
-cat fullchain.pem privkey.pem | curl -sk -b jar -H 'X-ESP-KVM: 1' \
+cat fullchain.pem privkey.pem | curl -sk -b jar -H 'X-K7BATKVM-Secure: 1' \
   -X PUT --data-binary @- https://kvm.example.com/api/v1/tls/cert
 ```
 
@@ -87,7 +87,7 @@ on someone else's machine, offered to whoever finds it.
 
 If there is no cable at hand and the board carries a WiFi co-processor, a new
 device puts out a hotspot of its own instead. It waits twenty seconds for the
-network port, and if nothing turns up it opens **ESP-KVM-xxxx** with no
+network port, and if nothing turns up it opens **K7BATKVM-Secure-xxxx** with no
 password - join it and the console is at `http://192.168.4.1/`. A board with no
 network port at all (the ESP32-P4-WIFI6, the FireBeetle 2) opens it straight
 away. It is open

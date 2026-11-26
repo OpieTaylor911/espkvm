@@ -1,11 +1,11 @@
 <!--
-SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and ESP-KVM contributors
+SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and K7BATKVM-Secure contributors
 SPDX-License-Identifier: Apache-2.0
 -->
 
 # ATX power control wiring
 
-ESP-KVM can press the target PC's front-panel power and reset buttons and read
+K7BATKVM-Secure can press the target PC's front-panel power and reset buttons and read
 its power LED, so the console can turn the machine on, off, hard-off and reset,
 and show whether it is running. None of it needs a custom board: two cheap
 optocoupler modules and a few jumper wires do the job.
@@ -251,7 +251,7 @@ power LED, keeps it right: `kvmsw_led_gpio` on that LED's pin.
 ## TESmart over the network
 
 TESmart's switches with a LAN port take a 6-byte command on TCP port 5000.
-ESP-KVM sends the same commands as PiKVM's TESmart driver: `AA BB 03 01 CH EE`
+K7BATKVM-Secure sends the same commands as PiKVM's TESmart driver: `AA BB 03 01 CH EE`
 picks machine CH (from 1), and `AA BB 03 10 00 EE` asks which one is picked,
 every 10 s and after each change, so a change from the switch's own buttons
 shows in the console too. A new switch is at 192.168.1.10. Give it an address on

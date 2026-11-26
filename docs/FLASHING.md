@@ -1,4 +1,4 @@
-# Flashing ESP-KVM
+# Flashing K7BATKVM-Secure
 
 You do **not** need to build anything or install ESP-IDF to run a release. Grab a
 prebuilt image from the [releases page](https://github.com/espkvm/espkvm/releases)

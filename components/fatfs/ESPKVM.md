@@ -1,4 +1,4 @@
-# ESP-KVM copy of fatfs
+# K7BATKVM-Secure copy of fatfs
 
 Copied from ESP-IDF v6.1 (`components/fatfs`, test apps and host tests left out).
 It overrides the IDF component of the same name. Changes are marked `espkvm:`.

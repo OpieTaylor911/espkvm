@@ -1,4 +1,4 @@
-# ESP-KVM copy of esp_driver_sdmmc
+# K7BATKVM-Secure copy of esp_driver_sdmmc
 
 Copied from ESP-IDF v6.1 (`components/esp_driver_sdmmc`, test apps left out).
 It overrides the IDF component of the same name. Changes are marked `espkvm:`.

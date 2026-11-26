@@ -24,7 +24,7 @@ still in force, a session reaches only the `/api/v1/auth/` endpoints.
 ## Three rules for writes
 
 - **POST, PUT and DELETE must say they are meant.** Send either a JSON body
-  (`Content-Type: application/json`) or the header `X-ESP-KVM: 1`. An upload,
+  (`Content-Type: application/json`) or the header `X-K7BATKVM-Secure: 1`. An upload,
   which is not JSON, needs the header. Anything else is refused: a form on
   another site can send neither.
 - **A browser's `Origin` must match the device.** curl and scripts send none,

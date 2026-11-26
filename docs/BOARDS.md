@@ -1,6 +1,6 @@
 # Boards and parts
 
-Every board ESP-KVM runs on, the capture boards, and the optional extras. The
+Every board K7BATKVM-Secure runs on, the capture boards, and the optional extras. The
 same boards, side by side, are on [espkvm.io/boards/compare](https://espkvm.io/boards/compare/).
 
 An ESP32-P4 board does the work, a TC358743 bridge turns the target's HDMI into a
@@ -704,7 +704,7 @@ Display Out add-on has the same outline and should fit too. Also on
 only to identify the hardware. The case photos are by their authors:
 [Colin Hickey](https://github.com/chickey), CC BY-NC,
 [Fabrion365](https://makerworld.com/en/@Fabrion365) and
-[Crisspii](https://github.com/Crisspii). ESP-KVM is not affiliated with
+[Crisspii](https://github.com/Crisspii). K7BATKVM-Secure is not affiliated with
 [Espressif](https://github.com/espressif), [Waveshare](https://github.com/waveshareteam),
 [Geekworm](https://github.com/geekworm-com), [Guition](https://github.com/guitionofficial)
 or [M5Stack](https://github.com/m5stack).

@@ -5,7 +5,7 @@ it accurate; update it when the build, layout, or conventions change.
 
 ## What this is
 
-ESP-KVM is an IP-KVM firmware for the **ESP32-P4** with a **TC358743** HDMI-to-CSI
+K7BATKVM-Secure is an IP-KVM firmware for the **ESP32-P4** with a **TC358743** HDMI-to-CSI
 capture board: it captures the target's HDMI, presents itself over USB as a
 keyboard, mouse and disk (an image read-only, the whole card read-write), and
 serves the whole thing to a browser over HTTPS. It is a heavily-rewritten fork of jrowny/p4kvm; only the TC358743
@@ -17,13 +17,13 @@ driver and the CSI-bridge programming are inherited. ESP-IDF 6.1.
 . tools/env.sh                    # ESP-IDF 6.1 env for esp32p4 (installs via tools/install-idf.sh)
 idf.py build
 idf.py -p /dev/ttyACM0 flash monitor
-idf.py menuconfig                 # settings live under the "ESP-KVM" menu
+idf.py menuconfig                 # settings live under the "K7BATKVM-Secure" menu
 ```
 
 - The board is on **/dev/ttyACM0** (USB-Serial-JTAG). It is an ESP32-P4 rev
   **v1.3** (pre-3.0 - matters for H.264, see below).
 - `sdkconfig` is gitignored; defaults come from `sdkconfig.defaults` + Kconfig.
-- Board pins are Kconfig options (menuconfig -> ESP-KVM -> Board pins / Network /
+- Board pins are Kconfig options (menuconfig -> K7BATKVM-Secure -> Board pins / Network /
   Video capture) with Waveshare ESP32-P4-ETH defaults. See `docs/PORTING.md`.
 
 ## Web console
@@ -95,7 +95,7 @@ docs/             HARDWARE-NOTES.md (measured facts), PORTING.md
 ## Hard-won gotchas (don't relearn these)
 
 - **esp_tinyusb is vendored** at `components/esp_tinyusb`, not pulled from the
-  registry. It is a fork with its storage-backed MSC removed so ESP-KVM can
+  registry. It is a fork with its storage-backed MSC removed so K7BATKVM-Secure can
   supply its own `tud_msc_*_cb` serving a file; `CFG_TUD_MSC` is forced on in
   its `tusb_config.h`. Do not re-add the managed `espressif/esp_tinyusb`
   dependency, and do not expect its MSC storage APIs to exist.
@@ -116,7 +116,7 @@ docs/             HARDWARE-NOTES.md (measured facts), PORTING.md
   tunnels are brought up on their own worker tasks, never under a mutex held
   across the blocking connect.
 - **microlink is vendored at `third_party/microlink`** and discovered via
-  `EXTRA_COMPONENT_DIRS`. Edit this copy in the ESP-KVM repository. It was ported
+  `EXTRA_COMPONENT_DIRS`. Edit this copy in the K7BATKVM-Secure repository. It was ported
   to IDF 6 / mbedTLS 4 (RNG is
   PSA; chachapoly and ssl_conf_rng are gone; `nonstring` for GCC 15) and needs
   `CONFIG_MBEDTLS_{CHACHA20,POLY1305,CHACHAPOLY}_C=y` (no WiFi supplicant on the P4

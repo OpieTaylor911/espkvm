@@ -1,6 +1,6 @@
-# ESP-KVM console
+# K7BATKVM-Secure console
 
-The web console for [ESP-KVM](https://github.com/espkvm/espkvm) - an open-source
+The web console for [K7BATKVM-Secure](https://github.com/espkvm/espkvm) - an open-source
 IP-KVM on the ESP32-P4. A Vue 3 + TypeScript single-page app that talks to the
 device over REST and WebSockets and ships embedded in the firmware as a single
 gzipped file of about 50 KB, with no external fonts, scripts or requests.

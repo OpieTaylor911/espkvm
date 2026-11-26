@@ -1,4 +1,4 @@
-# ESP-KVM copy of sdmmc
+# K7BATKVM-Secure copy of sdmmc
 
 Copied from ESP-IDF v6.1 (`components/sdmmc`, test apps left out). It overrides
 the IDF component of the same name. Changes are marked `espkvm:`.

@@ -1,6 +1,6 @@
 # Porting to another ESP32-P4 board
 
-ESP-KVM is built and tested on the Waveshare ESP32-P4-ETH with a Geekworm C790
+K7BATKVM-Secure is built and tested on the Waveshare ESP32-P4-ETH with a Geekworm C790
 (TC358743) capture board, but nothing above the pin map is specific to it.
 Moving to another ESP32-P4 board is a `menuconfig` edit, not a code change: the
 board's pins are Kconfig options with the Waveshare values as defaults.
@@ -73,7 +73,7 @@ If a board is not here, open an issue with a link to its schematic.
 
 ## What to change
 
-Run `idf.py menuconfig` and open **ESP-KVM**:
+Run `idf.py menuconfig` and open **K7BATKVM-Secure**:
 
 **Board pins**
 - TC358743 I2C SDA / SCL
@@ -93,7 +93,7 @@ Run `idf.py menuconfig` and open **ESP-KVM**:
   receive H.264 from a paired IP-KVM OS Services sender. The wired JetKVM Mini
   profile includes it by default. For another board, enable it in the board
   overlay and keep the normal keyboard and mouse USB profile. It works next to
-  ESP-KVM Tools over USB serial. After boot, turn on **Allow USB video** in
+  K7BATKVM-Secure Tools over USB serial. After boot, turn on **Allow USB video** in
   **Settings > Video**.
 
 **Network** (only when Ethernet is enabled)

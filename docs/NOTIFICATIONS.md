@@ -134,7 +134,7 @@ notifications off clears the list, on the card too.
 With **Offer firmware updates** on (Settings &rarr; System &rarr; Updates) and
 **New firmware** ticked for a channel, the device reads the update manifest
 once a day, the same address the console reads. When it names a newer release
-than the one running, the channels that take it get "ESP-KVM v.0.82.0 is out.
+than the one running, the channels that take it get "K7BATKVM-Secure v.0.82.0 is out.
 This device runs v.0.81.0. Open the console to install it.", with a link to the
 release notes for the project's own builds. One message per release: the last
 one told about is kept in flash, so a restart does not repeat it.
