@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the ESP-KVM icon set.
+"""Generate the K7BAT KVM icon set.
 
 The mark is the project's name in two rows, set in a blocky monospaced grid and
 drawn as cells rather than as type. A favicon is rasterised at sixteen pixels,
@@ -32,10 +32,14 @@ PUBLIC = ROOT / "web" / "public"
 BG = "#0e1116"
 FG = "#e6edf3"
 
-WORDS = ("ESP", "KVM")
+WORDS = ("K7BAT", "KVM")
 
 # One cell per character of the pattern; a "1" is a filled cell.
 GLYPHS_3x5 = {
+    "7": ["111", "001", "010", "010", "010"],
+    "B": ["110", "101", "110", "101", "110"],
+    "A": ["010", "101", "111", "101", "101"],
+    "T": ["111", "010", "010", "010", "010"],
     "E": ["111", "100", "110", "100", "111"],
     "S": ["111", "100", "111", "001", "111"],
     "P": ["111", "101", "111", "100", "100"],
@@ -45,6 +49,10 @@ GLYPHS_3x5 = {
 }
 
 GLYPHS_5x5 = {
+    "7": ["11111", "00001", "00010", "00100", "00100"],
+    "B": ["11110", "10001", "11110", "10001", "11110"],
+    "A": ["01110", "10001", "11111", "10001", "10001"],
+    "T": ["11111", "00100", "00100", "00100", "00100"],
     "E": ["11111", "10000", "11110", "10000", "11111"],
     "S": ["11111", "10000", "11111", "00001", "11111"],
     "P": ["11111", "10001", "11111", "10000", "10000"],
@@ -85,8 +93,8 @@ def build_svg(glyphs: dict[str, list[str]], size: int, cell: int, radius: int) -
     rects += cells(glyphs, WORDS[1], cell, ox, oy + 6 * cell)
     body = "\n    ".join(rects)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}" \
-width="{size}" height="{size}" role="img" aria-label="ESP-KVM">
-  <title>ESP-KVM</title>
+width="{size}" height="{size}" role="img" aria-label="K7BAT KVM">
+  <title>K7BAT KVM</title>
   <rect width="{size}" height="{size}" rx="{radius}" fill="{BG}"/>
   <g fill="{FG}">
     {body}
@@ -112,20 +120,18 @@ def render(svg: str, png: Path, size: int) -> None:
 def main() -> int:
     # The scalable mark, and the file a human should edit if the design changes
     # (then re-run this script).
-    master = build_svg(GLYPHS_5x5, size=64, cell=3, radius=12)
+    master = build_svg(GLYPHS_5x5, size=128, cell=3, radius=24)
     (PUBLIC / "icon.svg").write_text(master)
 
     with tempfile.TemporaryDirectory() as tmpdir:
         pngs = []
         # Every raster size gets the narrow glyphs on its own grid: one cell
         # per pixel, so the letters stay letters.
-        for size, glyphs, cell, radius in (
-            (16, GLYPHS_3x5, 1, 2),
-            (32, GLYPHS_3x5, 2, 5),
-            (48, GLYPHS_3x5, 3, 8),
-        ):
+        source = Path(tmpdir) / "icon128.png"
+        render(master, source, 128)
+        for size in (16, 32, 48):
             png = Path(tmpdir) / f"icon{size}.png"
-            render(build_svg(glyphs, size, cell, radius), png, size)
+            subprocess.run(["magick", str(source), "-resize", f"{size}x{size}", str(png)], check=True, capture_output=True)
             pngs.append(str(png))
         subprocess.run(
             ["magick", *pngs, str(PUBLIC / "favicon.ico")], check=True, capture_output=True

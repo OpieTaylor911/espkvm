@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and ESP-KVM contributors
+ * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and K7BAT KVM contributors
  * SPDX-License-Identifier: Apache-2.0
  */
 #include "usb_hid.h"
@@ -251,15 +251,15 @@ typedef struct __attribute__((packed)) {
  * const: the gamepad modes swap in the pad's own names. */
 static const char *s_string_descriptor[] = {
     (char[]){0x09, 0x04},
-    "ESP-KVM",
-    "ESP-KVM",
+    "K7BAT KVM",
+    "K7BAT KVM",
     "0",
     "Keyboard",
     "Pointer",
     "Relative Mouse",
     "Virtual Media",
-    "ESP-KVM Serial Console",
-    "ESP-KVM Speaker",
+    "K7BAT KVM Serial Console",
+    "K7BAT KVM Speaker",
 };
 /* esp_tinyusb refuses a table longer than its own array. */
 _Static_assert(sizeof(s_string_descriptor) / sizeof(s_string_descriptor[0]) <= 10,
@@ -1053,7 +1053,7 @@ static uint32_t msc_block_size(void)
     return s_msc_cdrom ? 2048u : 512u;
 }
 
-/* Setting usb_name: ESP-KVM's own names, plain ones, or the operator's own. */
+/* Setting usb_name: K7BAT KVM's own names, plain ones, or the operator's own. */
 enum { USB_NAME_ESPKVM, USB_NAME_PLAIN, USB_NAME_CUSTOM };
 static int s_usb_name;
 static char s_msc_cust_vendor[9], s_msc_cust_product[17];
@@ -1068,7 +1068,7 @@ static void msc_names(uint8_t vendor[8], uint8_t product[16])
         memcpy(vendor, "Generic ", 8);
         memcpy(product, s_msc_cdrom ? "USB CD-ROM      " : "USB Disk        ", 16);
     } else {
-        memcpy(vendor, "ESP-KVM ", 8);
+        memcpy(vendor, "K7BAT KVM ", 8);
         memcpy(product, "Virtual Media   ", 16);
     }
 }
@@ -2242,17 +2242,17 @@ esp_err_t usb_hid_init(void)
     s_msc_present = with_msc;
     /* Not beside a gamepad: the two together want one IN endpoint more than
      * this port has. */
-    /* usb_serial: 0 off, 1 the serial console, 2 ESP-KVM Tools. */
+    /* usb_serial: 0 off, 1 the serial console, 2 K7BAT KVM Tools. */
     const int32_t serial_mode = kvm_setting_int("usb_serial");
     const bool with_cdc = !s_kbd_only && s_pad == PAD_OFF && serial_mode != 0;
     s_cdc_present = with_cdc;
-    /* The names the target lists. ESP-KVM Tools finds its port by the USB
+    /* The names the target lists. K7BAT KVM Tools finds its port by the USB
      * IDs, not by these. */
     s_usb_name = kvm_setting_int("usb_name");
     static char cust_mfr[33], cust_product[33], cust_serial[33];
     if (s_usb_name == USB_NAME_CUSTOM) {
-        ascii_copy(cust_mfr, sizeof(cust_mfr), kvm_setting_str("usb_mfr"), "ESP-KVM");
-        ascii_copy(cust_product, sizeof(cust_product), kvm_setting_str("usb_product"), "ESP-KVM");
+        ascii_copy(cust_mfr, sizeof(cust_mfr), kvm_setting_str("usb_mfr"), "K7BAT KVM");
+        ascii_copy(cust_product, sizeof(cust_product), kvm_setting_str("usb_product"), "K7BAT KVM");
         ascii_copy(cust_serial, sizeof(cust_serial), kvm_setting_str("usb_sn"), "");
         snprintf(s_msc_cust_vendor, sizeof(s_msc_cust_vendor), "%-8.8s", cust_mfr);
         snprintf(s_msc_cust_product, sizeof(s_msc_cust_product), "%-16.16s", cust_product);
@@ -2266,7 +2266,7 @@ esp_err_t usb_hid_init(void)
         s_string_descriptor[STR_CDC] = "USB Serial";
         s_string_descriptor[STR_AUDIO] = "USB Speaker";
     } else if (serial_mode == 2) {
-        s_string_descriptor[STR_CDC] = "ESP-KVM Tools";
+        s_string_descriptor[STR_CDC] = "K7BAT KVM Tools";
     }
     /* A serial number of its own, from the MAC: with "0" on every device, two
      * of them on one computer looked like one device to Windows. */

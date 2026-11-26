@@ -22,6 +22,8 @@
 #include "fps_gate.h"
 #include "capture_dirty.h"
 
+#include "sdkconfig.h"
+
 #include <inttypes.h>
 #include <stdint.h>
 
@@ -223,6 +225,9 @@ static esp_err_t encoder_open(uint32_t w, uint32_t h);
  */
 void capture_h264_reserve(uint32_t w, uint32_t h)
 {
+#if !CONFIG_KVM_ENABLE_H264
+    return;
+#else
     if (s_enc || !kvm_cap_available(KVM_CAP_H264)) {
         return;
     }
@@ -233,6 +238,7 @@ void capture_h264_reserve(uint32_t w, uint32_t h)
     if (encoder_open(w, h) != ESP_OK) {
         ESP_LOGW(CAPTURE_LOG_TAG, "h264 encoder not reserved; it will be built on first use");
     }
+#endif
 }
 
 /** Last values pushed into the encoder, so a setting change is noticed. */
@@ -665,11 +671,15 @@ static size_t h264_yuv_bytes(void)
 
 size_t capture_h264_arena_bytes(void)
 {
+#if !CONFIG_KVM_ENABLE_H264
+    return 0;
+#else
     size_t bytes = H264_SLOTS * h264_slot_bytes();
 #if !CAPTURE_DIRECT_ENCODE
     bytes += H264_YUV_BUFS * h264_yuv_bytes();
 #endif
     return bytes;
+#endif
 }
 
 static void h264_free_buffers(void)

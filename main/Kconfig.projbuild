@@ -434,6 +434,24 @@ menu "ESP-KVM"
             string "What Settings calls button 2"
             default "Button 2"
 
+        config KVM_BTN3_GPIO_DEFAULT
+            int "Default GPIO of button 3 (btn3_gpio, -1 if none)"
+            range -1 ENV_GPIO_RANGE_MAX
+            default -1
+
+        config KVM_BTN3_PRESS_DEFAULT
+            int "Default action of button 3's short press"
+            default 0
+
+        config KVM_BTN4_GPIO_DEFAULT
+            int "Default GPIO of button 4 (btn4_gpio, -1 if none)"
+            range -1 ENV_GPIO_RANGE_MAX
+            default -1
+
+        config KVM_BTN4_PRESS_DEFAULT
+            int "Default action of button 4's short press"
+            default 0
+
         config KVM_BUTTON_GPIO
             int "BOOT button GPIO for password reset (-1 if none)"
             range -1 ENV_GPIO_RANGE_MAX

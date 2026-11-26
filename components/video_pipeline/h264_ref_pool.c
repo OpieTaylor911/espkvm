@@ -17,6 +17,7 @@
  * this holds what the encoder held anyway; at 720p 45 KB more.
  */
 #include "capture_priv.h"
+#include "sdkconfig.h"
 
 #include <stdbool.h>
 #include <stdint.h>
@@ -47,6 +48,9 @@ static portMUX_TYPE s_mu = portMUX_INITIALIZER_UNLOCKED;
 void *__wrap_esp_h264_aligned_malloc(uint32_t alignment, uint32_t n, uint32_t size,
                                      uint32_t *actual_size, uint32_t caps)
 {
+#if !CONFIG_KVM_ENABLE_H264
+    return __real_esp_h264_aligned_malloc(alignment, n, size, actual_size, caps);
+#else
     const uint32_t bytes = n * size;
     const bool is_ref = alignment == 16u && bytes >= REF_MIN_BYTES &&
                         (caps & MALLOC_CAP_INTERNAL) && !(caps & MALLOC_CAP_SPIRAM);
@@ -74,6 +78,7 @@ void *__wrap_esp_h264_aligned_malloc(uint32_t alignment, uint32_t n, uint32_t si
     }
     /* Wider than the widest picture, or a second encoder: the plain way. */
     return __real_esp_h264_aligned_malloc(alignment, n, size, actual_size, caps);
+#endif
 }
 
 bool h264_ref_pool_ready(void)

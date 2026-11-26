@@ -23,3 +23,24 @@ CONFIG_KVM_UPDATE_URL="https://fw.espkvm.io/firmware/p4-poe-rev3/manifest.json"
 # Which board this is: names it in the console and picks the expansion header
 # the Pins tab draws.
 CONFIG_KVM_BOARD_WAVESHARE_POE=y
+
+# --- K7BAT KVM OLED/button panel -------------------------------------------
+# 0.96-inch SSD1306 128x64 OLED on the board's mini 4-port connector.
+# The connector's OLED SDA/SCL are the board I2C bus (GPIO 7/8); the OLED
+# driver therefore uses the capture bus rather than creating a second bus.
+CONFIG_KVM_DISP_DEFAULT_ON=y
+CONFIG_KVM_DISP_DEFAULT_TYPE=0
+# Leave OLED bus pins unset so the SSD1306 shares the capture bridge's
+# initialized I2C bus (GPIO 7/8 on this board).
+CONFIG_KVM_DISP_I2C_SDA_GPIO=-1
+CONFIG_KVM_DISP_I2C_SCL_GPIO=-1
+CONFIG_KVM_BTN_COUNT=4
+# GPIO 23 is the HDMI capture reset; move the OK wire to GPIO 26.
+CONFIG_KVM_BTN_GPIO_DEFAULT=26
+CONFIG_KVM_BTN_PRESS_DEFAULT=14
+CONFIG_KVM_BTN2_GPIO_DEFAULT=21
+CONFIG_KVM_BTN2_PRESS_DEFAULT=11
+CONFIG_KVM_BTN3_GPIO_DEFAULT=20
+CONFIG_KVM_BTN3_PRESS_DEFAULT=1
+CONFIG_KVM_BTN4_GPIO_DEFAULT=22
+CONFIG_KVM_BTN4_PRESS_DEFAULT=3

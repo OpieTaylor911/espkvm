@@ -146,6 +146,14 @@ static const char *const s_disp_rotate_labels[] = {
 #define CONFIG_KVM_BTN2_PRESS_DEFAULT 0
 #define CONFIG_KVM_BTN2_HOLD_DEFAULT 0
 #endif
+#ifndef CONFIG_KVM_BTN3_GPIO_DEFAULT
+#define CONFIG_KVM_BTN3_GPIO_DEFAULT -1
+#define CONFIG_KVM_BTN3_PRESS_DEFAULT 0
+#endif
+#ifndef CONFIG_KVM_BTN4_GPIO_DEFAULT
+#define CONFIG_KVM_BTN4_GPIO_DEFAULT -1
+#define CONFIG_KVM_BTN4_PRESS_DEFAULT 0
+#endif
 #ifndef CONFIG_KVM_BTN1_NAME
 #define CONFIG_KVM_BTN1_NAME "Button 1"
 #define CONFIG_KVM_BTN2_NAME "Button 2"
@@ -195,8 +203,8 @@ static const char *const s_media_labels[] = {"Auto", "CD-ROM", "Disk"};
 static const char *const s_targetos_labels[] = {"Detect", "Windows", "macOS", "Linux", "Android"};
 static const char *const s_usbname_choices[] = {"espkvm", "plain", "custom"};
 static const char *const s_edidid_choices[] = {"espkvm", "plain", "custom"};
-static const char *const s_edidid_labels[] = {"ESP-KVM", "Plain (HDMI)", "Custom"};
-static const char *const s_usbname_labels[] = {"ESP-KVM", "Plain (Generic USB Device)", "Custom"};
+static const char *const s_edidid_labels[] = {"K7BAT KVM", "Plain (HDMI)", "Custom"};
+static const char *const s_usbname_labels[] = {"K7BAT KVM", "Plain (Generic USB Device)", "Custom"};
 static const char *const s_pad_labels[] = {"Off", "Nintendo Switch", "Nintendo Switch, pad only",
                                            "Xbox 360 (XInput)", "Xbox 360, pad only", "Original Xbox"};
 static const char *const s_netmode_labels[] = {"Ethernet", "WiFi", "Own hotspot", "Ethernet, WiFi as backup"};
@@ -1177,9 +1185,11 @@ static const kvm_setting_t s_settings[] = {
     BTN_ROWS_X(CONFIG_KVM_BTN2_NAME, "btn2_gpio", "btn2_press", "btn2_hold", "btn2_runbook", "btn2_high",
                CONFIG_KVM_BTN2_GPIO_DEFAULT, CONFIG_KVM_BTN2_PRESS_DEFAULT, CONFIG_KVM_BTN2_HOLD_DEFAULT,
                BTN2_SHOW),
-    BTN_ROWS_X("Button 3", "btn3_gpio", "btn3_press", "btn3_hold", "btn3_runbook", "btn3_high", -1, 0, 0,
+    BTN_ROWS_X("Button 3", "btn3_gpio", "btn3_press", "btn3_hold", "btn3_runbook", "btn3_high",
+               CONFIG_KVM_BTN3_GPIO_DEFAULT, CONFIG_KVM_BTN3_PRESS_DEFAULT, 0,
                BTN3_SHOW, "btn3_gpio"),
-    BTN_ROWS_X("Button 4", "btn4_gpio", "btn4_press", "btn4_hold", "btn4_runbook", "btn4_high", -1, 0, 0,
+    BTN_ROWS_X("Button 4", "btn4_gpio", "btn4_press", "btn4_hold", "btn4_runbook", "btn4_high",
+               CONFIG_KVM_BTN4_GPIO_DEFAULT, CONFIG_KVM_BTN4_PRESS_DEFAULT, 0,
                BTN4_SHOW, "btn4_gpio"),
 
     {
@@ -1811,16 +1821,16 @@ static const kvm_setting_t s_settings[] = {
         .key = "usb_mfr", .section = "system", .group = "Seen by the target", .type = KVM_VT_STR,
         .title = "USB manufacturer",
         .help = "Up to 32 plain Latin characters. The virtual drive shows the first 8. "
-                "Empty: ESP-KVM.",
-        .def_str = "ESP-KVM", .max_len = 32, .requires_cap = KVM_CAP_HID, .flags = KVM_SF_REBOOT,
+                "Empty: K7BAT KVM.",
+        .def_str = "K7BAT KVM", .max_len = 32, .requires_cap = KVM_CAP_HID, .flags = KVM_SF_REBOOT,
         .visible_key = "usb_name", .visible_val = 2,
     },
     {
         .key = "usb_product", .section = "system", .group = "Seen by the target", .type = KVM_VT_STR,
         .title = "USB product",
         .help = "Up to 32 plain Latin characters. The virtual drive shows the first 16. "
-                "Empty: ESP-KVM.",
-        .def_str = "ESP-KVM", .max_len = 32, .requires_cap = KVM_CAP_HID, .flags = KVM_SF_REBOOT,
+                "Empty: K7BAT KVM.",
+        .def_str = "K7BAT KVM", .max_len = 32, .requires_cap = KVM_CAP_HID, .flags = KVM_SF_REBOOT,
         .visible_key = "usb_name", .visible_val = 2,
     },
     {
@@ -1861,8 +1871,8 @@ static const kvm_setting_t s_settings[] = {
     {
         .key = "edid_name", .section = "system", .group = "Seen by the target", .type = KVM_VT_STR,
         .title = "Monitor name",
-        .help = "Up to 13 plain Latin characters. Empty: ESP-KVM.",
-        .def_str = "ESP-KVM", .max_len = 13, .requires_cap = KVM_CAP_EDID, .flags = KVM_SF_REBOOT,
+        .help = "Up to 13 plain Latin characters. Empty: K7BAT KVM.",
+        .def_str = "K7BAT KVM", .max_len = 13, .requires_cap = KVM_CAP_EDID, .flags = KVM_SF_REBOOT,
         .visible_key = "edid_ident", .visible_val = 2,
     },
     {

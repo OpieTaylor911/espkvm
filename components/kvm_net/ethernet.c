@@ -270,7 +270,7 @@ void kvm_net_advertise(const char *hostname)
     /*
      * The instance name is what a discovery tool lists, so it carries the name
      * the operator chose rather than a constant every device shares - otherwise
-     * someone running several of these sees the same "ESP-KVM" repeated and has
+     * someone running several of these sees the same "K7BAT KVM" repeated and has
      * to open each one to tell them apart.
      *
      * Deliberately nothing else: mDNS is multicast to the whole link,
@@ -281,7 +281,7 @@ void kvm_net_advertise(const char *hostname)
      * word, so it discloses nothing they did not choose to. net_mdns_ident
      * adds the product and the board, still never the version.
      */
-    mdns_err = mdns_instance_name_set((hostname && hostname[0]) ? hostname : "ESP-KVM");
+    mdns_err = mdns_instance_name_set((hostname && hostname[0]) ? hostname : "K7BAT KVM");
     if (mdns_err != ESP_OK) {
         ESP_LOGW(TAG, "mDNS instance: %s", esp_err_to_name(mdns_err));
     }
@@ -293,7 +293,7 @@ void kvm_net_advertise(const char *hostname)
     const bool ident = kvm_setting_bool("net_mdns_ident");
     mdns_txt_item_t http_txt[] = {
         {"path", "/"},
-        {"product", "ESP-KVM"},
+        {"product", "K7BAT KVM"},
         {"board", kvm_board_id()},
     };
     const size_t txt_n = ident ? 3 : 1;

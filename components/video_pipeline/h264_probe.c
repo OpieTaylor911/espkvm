@@ -46,6 +46,7 @@
  *    extrapolates, which the linear cost curve above justifies.
  */
 #include "capture_priv.h"
+#include "sdkconfig.h"
 
 #include <inttypes.h>
 #include <string.h>
@@ -81,6 +82,7 @@ const char *h264_err_name(esp_h264_err_t err);
 
 #if !CAPTURE_YUV_SWAP
 /** Content that neither converts nor compresses away to nothing. */
+#if CONFIG_KVM_ENABLE_H264
 static void fill_test_pattern(uint8_t *rgb, uint32_t w, uint32_t h)
 {
     for (uint32_t y = 0; y < h; y++) {
@@ -111,6 +113,10 @@ uint32_t capture_h264_estimated_fps(uint32_t w, uint32_t h)
 
 void capture_h264_probe(void)
 {
+#if !CONFIG_KVM_ENABLE_H264
+    kvm_cap_report(KVM_CAP_H264, false, "not built into this firmware");
+    return;
+#else
 #if CAPTURE_YUV_SWAP
     /* This board captures YUV422; the shuffle that feeds the encoder is on the
      * CPU, so the probe measures that in the PPA's place. */
@@ -262,4 +268,6 @@ cleanup:
     heap_caps_free(rgb);
     esp_h264_free(yuv);
     esp_h264_free(out_buf);
+#endif
+#endif
 }

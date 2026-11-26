@@ -783,6 +783,9 @@ void app_main(void)
         ESP_LOGW(TAG, "WebRTC did not start; the WebSocket still carries the video");
     }
 #endif
+    /* MQTT's alert worker polls runbook state, so initialize its lock before
+     * starting the worker even though USB may not be ready for scripts yet. */
+    runbook_init();
     /* MQTT bridge: build its timer/state now; it connects later, once every
      * capability it advertises to Home Assistant has been settled. */
     ESP_ERROR_CHECK(kvm_mqtt_init());
@@ -817,8 +820,7 @@ void app_main(void)
     if (hid_err == ESP_OK && kvm_tools_init() != ESP_OK) {
         ESP_LOGW(TAG, "tools: no memory for its buffers");
     }
-    /* Runbooks send keys, so they need the HID stack; the parser is there either way. */
-    runbook_init();
+    /* Runbooks need the HID stack to send keys. */
     if (hid_err != ESP_OK) {
         kvm_cap_report(KVM_CAP_RUNBOOK, false, "no USB stack");
     }

@@ -747,7 +747,7 @@ static void render_splash(mono_oled_t *m, const kvm_display_status_t *st)
     if (m->splash > SPLASH_TICKS / 2) {
         /* Version card first, centred on whatever pages there are. */
         const uint8_t a = (uint8_t)(m->pages >= 6 ? 2 : 0);
-        fb_text_center(m, a, "ESP-KVM");
+        fb_text_center(m, a, "K7BAT KVM");
         if (m->pages > a + 1) {
             fb_text_center(m, (uint8_t)(a + (m->pages >= 6 ? 2 : 1)), st->version);
         }

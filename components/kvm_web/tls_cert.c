@@ -97,7 +97,7 @@
 
 /* The CA subject carries the device hostname so it is identifiable in a phone's
  * trusted-credentials list (built at generation time from CA_SUBJECT_FMT). */
-#define CA_SUBJECT_FMT "CN=%s ESP-KVM CA,O=ESP-KVM"
+#define CA_SUBJECT_FMT "CN=%s K7BAT KVM CA,O=K7BAT KVM"
 
 /** Comfortably larger than a P-256 key and a small certificate. */
 #define KEY_PEM_MAX 512
@@ -477,7 +477,7 @@ static esp_err_t gen_leaf(const char *ca_key_pem, const char *name, const char *
 
     char subject[80];
     char san_local[48];
-    snprintf(subject, sizeof(subject), "CN=%s.local,O=ESP-KVM", name);
+    snprintf(subject, sizeof(subject), "CN=%s.local,O=K7BAT KVM", name);
     snprintf(san_local, sizeof(san_local), "%s.local", name);
 
     uint8_t ip_bytes[4];

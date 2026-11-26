@@ -354,7 +354,7 @@ static void render_splash(gc9a01_ctx_t *g, const kvm_display_status_t *st)
         /* Version card first. */
         fill(g->fb, rgb(8, 10, 14));
         ring(g->fb, 118, 6, rgb(90, 200, 235));
-        text_centered(g->fb, 96, "ESP-KVM", 3, rgb(235, 238, 245));
+        text_centered(g->fb, 96, "K7BAT KVM", 3, rgb(235, 238, 245));
         text_centered(g->fb, 138, st->version, 2, rgb(140, 150, 165));
     } else {
         render_logo(g);
