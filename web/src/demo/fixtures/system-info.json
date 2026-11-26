@@ -1,0 +1,71 @@
+{
+  "project": "espkvm",
+  "version": "v.0.91.5",
+  "built": "Nov 15 2026 12:00:00",
+  "idf": "v6.1",
+  "partition": "ota_0",
+  "updatable": true,
+  "ota": [
+    {
+      "label": "ota_0",
+      "version": "v.0.91.5",
+      "state": "valid",
+      "running": true,
+      "boot": true
+    },
+    {
+      "label": "ota_1",
+      "version": "v.0.84.1",
+      "state": "valid",
+      "running": false,
+      "boot": false
+    }
+  ],
+  "uptimeSeconds": 32,
+  "heapFree": 14122200,
+  "psramFree": 13706160,
+  "tempC": 29.3,
+  "thermal": "normal",
+  "net": {
+    "up": true,
+    "mbps": 100,
+    "hostname": "espkvm",
+    "ip4": "192.168.1.42",
+    "mac": "30:AE:A4:1B:9C:07",
+    "ipv6": [
+      "2001:db8:1f0d:4a00:32ae:a4ff:fe1b:9c07",
+      "fd7c:2b1e:6a44::32ae:a4ff:fe1b:9c07",
+      "fe80::32ae:a4ff:fe1b:9c07"
+    ]
+  },
+  "atx": {
+    "enabled": true,
+    "known": true,
+    "on": true
+  },
+  "mqtt": {
+    "enabled": true,
+    "connected": true
+  },
+  "wg": {
+    "enabled": false,
+    "up": false,
+    "address": "10.9.0.2",
+    "publicKey": "HIgo9xNzJMWLKASShiTqIybxZ0U3wGLiUeJ1PKf8ykw="
+  },
+  "ts": {
+    "enabled": true,
+    "up": true,
+    "address": "100.80.235.37",
+    "peers": 7
+  },
+  "boardId": "p4-eth",
+  "crashDumpBytes": 0,
+  "internalFree": 78579,
+  "internalLargest": 47104,
+  "jiggler": {
+    "everyS": 0,
+    "nudges": 0
+  },
+  "usbPad": "switch"
+}

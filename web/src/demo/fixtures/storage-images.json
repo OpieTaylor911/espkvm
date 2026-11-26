@@ -1,0 +1,40 @@
+{
+  "mounted": true,
+  "totalBytes": 31914983424,
+  "freeBytes": 20000000000,
+  "busKhz": 4000,
+  "busErrors": 0,
+  "busMaxKhz": 4000,
+  "busRetryS": 0,
+  "active": "",
+  "writable": false,
+  "writeReason": "this board cannot write the microSD reliably; prepare the card in a reader",
+  "rescue": {
+    "supported": true,
+    "hasImage": true,
+    "capacityBytes": 4194304
+  },
+  "images": [
+    {
+      "name": "halfos-life-3.iso",
+      "size": 1181116006
+    },
+    {
+      "name": "sheeps-xp-professional-sp3.iso",
+      "size": 617611264
+    },
+    {
+      "name": "pear-os-15-sequoia.iso",
+      "size": 15032385536
+    },
+    {
+      "name": "vapor-box-os.iso",
+      "size": 2147483648
+    },
+    {
+      "name": "memtest86plus-7.20.iso",
+      "size": 20971520
+    }
+  ],
+  "handedOver": false
+}

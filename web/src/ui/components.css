@@ -1,0 +1,2403 @@
+/* Settings, facts, toasts. */
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-bottom: var(--space-4);
+}
+
+.tab {
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.tab:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.tab-active {
+  background: var(--bg-active);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.section-blocked {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid color-mix(in srgb, var(--warn) 45%, var(--border));
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--warn) 10%, transparent);
+  color: var(--warn);
+  font-size: var(--text-sm);
+}
+
+.settings-list {
+  display: flex;
+  flex-direction: column;
+  container: settings-list / inline-size;
+}
+
+/* One setting: its name and what it does, then its control. On a wide pane
+   the control stands to the right of the name, the way a phone's settings do,
+   so a screen holds twice as many; narrow, it goes underneath. */
+.setting {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+}
+
+.setting-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.setting-hint {
+  overflow-wrap: anywhere;
+}
+
+/* A number and its unit, side by side. */
+.num-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Kept even when empty, so numbers with and without a unit line up. */
+.num-unit {
+  min-width: 2.5rem;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+/* A card's buttons keep their own width. */
+.firmware > .btn,
+.fold-body > .btn {
+  align-self: flex-start;
+}
+
+/* A toggle is small enough to sit beside its name even on a phone. */
+.setting-bool {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.setting-bool > * {
+  grid-column: 1 / -1;
+}
+
+.setting-bool > .setting-text {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.setting-bool > .setting-control {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+}
+
+@container settings-list (min-width: 540px) {
+  .setting:not(.setting-wide) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .setting:not(.setting-wide) > * {
+    grid-column: 1 / -1;
+  }
+
+  .setting:not(.setting-wide) > .setting-text,
+  .setting:not(.setting-wide) > .setting-head {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .setting:not(.setting-wide) > .setting-control {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    align-self: start;
+  }
+
+  .setting:not(.setting-wide) > .setting-control select,
+  .setting:not(.setting-wide) > .setting-control input[type="text"],
+  .setting:not(.setting-wide) > .setting-control input[type="password"] {
+    width: 15rem;
+    max-width: 100%;
+  }
+
+  .setting:not(.setting-wide) .num-input {
+    width: 7rem;
+  }
+}
+
+/* "Applies after a restart": said quietly beside the name. The bar at the
+   top says it loudly once something like that was changed. */
+.setting-flag {
+  color: var(--text-faint);
+  font-size: var(--text-xs);
+}
+
+.restart-pending {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid color-mix(in srgb, var(--warn) 45%, var(--border));
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--warn) 10%, transparent);
+  font-size: var(--text-sm);
+}
+
+.group-blocked {
+  padding: var(--space-2) 0;
+}
+
+.setting-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.setting-title {
+  font-weight: 500;
+}
+
+/* Unavailable settings stay visible: hiding them leaves the operator unsure
+   whether the feature exists at all. */
+.setting-blocked .setting-title {
+  color: var(--text-faint);
+}
+
+.setting-note {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--text-faint);
+  line-height: 1.4;
+}
+
+.setting-note-blocked {
+  color: var(--warn);
+}
+
+/* Picking the Telegram chat from the ones that wrote to the bot. */
+.tg-find {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+}
+
+.tg-chats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tg-chats li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.badge {
+  padding: 1px 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+}
+
+/* A toggle, not a tick box: next to a box, "Off" read like what clicking
+ * does, not what is set now. */
+.switch input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex: none;
+  width: 34px;
+  height: 20px;
+  margin: 0;
+  border-radius: 10px;
+  background: var(--bg-active);
+  border: 1px solid var(--border-strong);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.switch input[type="checkbox"]::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transition: transform 0.15s, background 0.15s;
+}
+
+.switch input[type="checkbox"]:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.switch input[type="checkbox"]:checked::after {
+  transform: translateX(14px);
+  background: var(--accent-text);
+}
+
+.switch input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.switch input[type="checkbox"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Numeric settings (GPIO pins, durations): a plain number field is easier to
+ * set precisely than a slider. */
+.num-input {
+  width: 8rem;
+}
+
+.settings-footer {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
+/* ---- facts -------------------------------------------------------------- */
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.fact {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.fact dt {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.fact dd {
+  margin: 0;
+}
+
+/* ---- toasts ------------------------------------------------------------- */
+
+.toasts {
+  position: fixed;
+  right: var(--space-4);
+  bottom: calc(var(--bar-height) + var(--space-4));
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: min(420px, calc(100vw - var(--space-5)));
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bg-overlay);
+  box-shadow: var(--shadow-pop);
+}
+
+.toast-error {
+  border-color: color-mix(in srgb, var(--danger) 55%, var(--border));
+}
+
+.toast-icon {
+  display: inline-flex;
+  padding-top: 2px;
+  color: var(--text-muted);
+  flex: none;
+}
+
+.toast-error .toast-icon {
+  color: var(--danger);
+}
+
+.toast-text {
+  flex: 1;
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+.toast-meta {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--text-xs);
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.toast-close {
+  border: none;
+  background: transparent;
+  color: var(--text-faint);
+  cursor: pointer;
+  padding: 0 2px;
+  flex: none;
+}
+
+.toast-close:hover {
+  color: var(--text);
+}
+
+/* Lock-key indicators: the target's own LEDs, which the operator cannot see. */
+.leds {
+  display: inline-flex;
+  gap: var(--space-1);
+}
+
+.led {
+  padding: 0 5px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  color: var(--text-faint);
+}
+
+.led-on {
+  border-color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 18%, transparent);
+  color: var(--ok);
+}
+
+/* Footer connection icons: HDMI in, USB to target, microSD, Ethernet, VPN, MQTT.
+   Each is a button that taps open a detail popover (touch has no hover). */
+.conns {
+  position: relative; /* anchor for .conn-popup */
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.conn {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+  padding: 4px;
+  margin: -4px 0;
+  border: 0;
+  background: none;
+  color: var(--text-faint);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+
+.conn:hover,
+.conn-open {
+  background: var(--bg-sunken);
+}
+
+.conn-on {
+  color: var(--ok);
+}
+
+.conn-idle {
+  color: var(--warn);
+}
+
+.conn-off {
+  color: var(--text-faint);
+  opacity: 0.45;
+}
+
+/* Tap-detail popover for a connection pill. */
+.conn-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+}
+
+.conn-popup {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  z-index: 21;
+  max-width: min(80vw, 320px);
+  width: max-content;
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 35%);
+  font-size: var(--text-sm);
+  color: var(--text);
+}
+
+/* The network pill's popup is a panel, not a tooltip: it carries the addresses
+   and the mode switcher, so it needs room and a scrollbar on a short phone. */
+.conn-popup-net {
+  max-width: min(92vw, 340px);
+  max-height: min(70vh, 420px);
+  overflow-y: auto;
+}
+
+.conn-popup-head {
+  display: block;
+  margin-bottom: var(--space-1);
+}
+
+/* One address per row: a caption saying what it is and what it is good for, the
+   address free to wrap under it, and a copy button spanning both beside them. */
+.conn-addr {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: var(--space-2);
+  padding: 3px 0;
+}
+
+.conn-addr-label {
+  grid-column: 1;
+  font-size: var(--text-xs);
+  color: var(--text-faint);
+}
+
+.conn-addr-value {
+  grid-column: 1;
+  word-break: break-all;
+}
+
+.conn-addr-copy {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  align-self: center;
+}
+
+/* The network pill's popup is a small mode switcher. */
+.conn-switch-title {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  margin-bottom: var(--space-1);
+}
+
+/* Section headings inside the network panel need air above them; the first one
+   sits under the link's state line. */
+.conn-popup-net .conn-switch-title {
+  margin-top: var(--space-2);
+}
+
+/* The USB pill's popup: a line of explanation, then the one thing to press. */
+.conn-note {
+  margin: 0 0 var(--space-2);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  max-width: 34ch;
+}
+.conn-action {
+  width: 100%;
+}
+.conn-switch-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text);
+  font-size: var(--text-sm);
+  text-align: left;
+  cursor: pointer;
+}
+.conn-switch-btn:hover {
+  background: var(--bg-sunken);
+}
+.conn-switch-active {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Shown when the device firmware changed under an open page. */
+.update-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  flex: none;
+  padding: var(--space-2) var(--space-3);
+  background: var(--accent);
+  color: #fff;
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+.update-banner .btn {
+  background: rgb(255 255 255 / 15%);
+  border-color: rgb(255 255 255 / 40%);
+  color: #fff;
+}
+
+/* "Who has control" pointer indicator in the footer. */
+.ctrl-status {
+  display: inline-flex;
+  line-height: 0;
+  color: var(--text-faint);
+  opacity: 0.5;
+}
+
+.ctrl-status-on {
+  color: var(--accent);
+  opacity: 1;
+}
+
+/* The record button: a plain icon until it records, then red with the running time. */
+.rec-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rec-btn .mono {
+  font-variant-numeric: tabular-nums;
+}
+
+.rec-on {
+  color: #fff;
+  background: var(--danger);
+  border-color: var(--danger);
+}
+
+.rec-on:hover:not(:disabled) {
+  background: var(--danger-hover);
+  border-color: var(--danger-hover);
+}
+
+.input-panel,
+.media-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* The viewing token when it is first shown: long, and meant to be copied whole,
+   so it wraps rather than running off the panel. */
+.token-shown {
+  word-break: break-all;
+  user-select: all;
+}
+
+.token-buttons {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+/* Small state badge, e.g. target power on/off. */
+.pill {
+  display: inline-block;
+  padding: 0 var(--space-2);
+  border-radius: 999px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  border: 1px solid var(--border);
+}
+
+.pill-on {
+  color: var(--ok);
+  border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+  background: color-mix(in srgb, var(--ok) 12%, transparent);
+}
+
+.pill-off {
+  color: var(--text-faint);
+}
+
+.macro-actions {
+  display: flex;
+  gap: var(--space-2);
+  flex: none;
+}
+
+/* Upload/update progress bar. */
+.progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg-sunken);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.15s ease;
+}
+
+/* Where a runbook is: one line of state, the step it is on, and why it ended. */
+.runbook-status {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-sunken);
+}
+
+.runbook-status-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.runbook-status-head .btn {
+  margin-left: auto;
+}
+
+.runbook-running {
+  border-color: var(--accent);
+}
+
+.runbook-line {
+  opacity: 0.8;
+}
+
+.macro-editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.macro-editor textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 96px;
+  padding: var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-sunken);
+  color: var(--text);
+  font: var(--text-sm) / 1.4 var(--font-mono);
+}
+
+/* Key combinations the operator's own browser intercepts. */
+.macro-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.firmware {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
+/* A card that folds to one line: its name and how it stands. */
+.fold {
+  display: block;
+}
+
+.fold > summary {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  cursor: pointer;
+  list-style: none;
+}
+
+.fold > summary::-webkit-details-marker {
+  display: none;
+}
+
+.fold > summary::before {
+  content: "\25B8";
+  color: var(--text-faint);
+  transition: transform var(--transition);
+}
+
+.fold[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.fold > summary h3 {
+  margin: 0;
+}
+
+.fold-status {
+  color: var(--text-faint);
+  font-size: var(--text-sm);
+}
+
+.fold-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+/* Bring-your-own certificate: a monospace PEM box and its actions. */
+.cert-input {
+  width: 100%;
+  resize: vertical;
+  min-height: 120px;
+  padding: var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-sunken);
+  color: var(--text);
+  font: var(--text-sm) / 1.4 var(--font-mono);
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+.cert-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Let's Encrypt over Tailscale, above the device's own certificate. */
+.acme {
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.acme-error {
+  color: var(--warn);
+}
+
+/* A file input styled as a button still has to look disabled while busy. */
+.btn-disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* A figure that has reached the point where it constrains what the device can do. */
+.warn {
+  color: var(--warn);
+}
+
+/*
+ * The sign-in view. It is the whole page rather than a dialog: until the
+ * device knows who is asking, there is nothing behind it to show.
+ */
+.login {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: var(--space-4);
+  background: var(--bg-base);
+}
+
+.login-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: min(360px, 100%);
+  padding: var(--space-5);
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+}
+
+.login-mark {
+  display: block;
+  width: min(260px, 100%);
+  height: auto;
+  margin-bottom: var(--space-2);
+  /* The card is a column flex, so a mark with a fixed width sits against the
+     left edge with the fields. Centre this one alone - the fields still want
+     the full width. */
+  align-self: center;
+}
+
+.legacy-mark {
+  display: none;
+}
+
+.login-card h1 {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.firmware .field,
+.login-card .field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.firmware .field input,
+.login-card input:not([type="radio"]) {
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg-sunken);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font: inherit;
+}
+
+.firmware .field input:focus-visible,
+.login-card input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.login-error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--danger);
+  font-size: var(--text-sm);
+}
+
+.login-hint {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.login-foot {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.login-net {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.login-net legend {
+  padding: 0 var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.login-radio {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--text);
+  cursor: pointer;
+}
+
+/* ---- virtual media image list ------------------------------------------- */
+
+.image-list {
+  list-style: none;
+  margin: var(--space-3) 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.image-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.image-row.image-active {
+  border-color: var(--accent);
+}
+
+.image-pick {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+  min-width: 0;
+}
+
+.expose-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+  font-weight: 500;
+  margin-bottom: var(--space-1);
+}
+
+/* ---- GPIO pin map (Pins tab) --------------------------------------------- */
+.pin-comb {
+  list-style: none;
+  margin: var(--space-3) 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: var(--space-1);
+}
+.pin-cell {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-left-width: 3px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  min-width: 0;
+}
+.pin-num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  min-width: 2.2em;
+}
+.pin-use {
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pin-reserved {
+  border-left-color: #e0685f;
+}
+.pin-assigned {
+  border-left-color: var(--accent);
+}
+.pin-free {
+  opacity: 0.5;
+}
+.pin-free .pin-use {
+  font-style: italic;
+}
+
+/* ---- the header view: the connector as it sits on the board ---------------
+ *
+ * Two columns of pins with the numbers down the middle, the way every pinout
+ * diagram is drawn, so what is on screen matches what is in front of the
+ * operator. The left column reads right-aligned into the middle, the right
+ * column reads out of it.
+ */
+.pin-views {
+  display: flex;
+  gap: var(--space-1);
+  margin-bottom: var(--space-2);
+}
+.pin-view-btn {
+  padding: 4px 12px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.pin-view-btn.on {
+  color: var(--text);
+  border-color: var(--accent);
+}
+.pin-caveat {
+  color: #e0a05f;
+}
+.pin-header {
+  margin: var(--space-3) 0;
+}
+.pin-header-name {
+  margin: 0 0 var(--space-1);
+  font-size: 13px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.pin-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: inline-block;
+  min-width: 0;
+}
+.pin-row {
+  display: grid;
+  align-items: start;
+  /* Two pins side by side; a numbered header puts its numbers down the middle,
+     which is two more columns. */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 2px;
+  margin-bottom: 2px;
+}
+.pin-row.numbered {
+  grid-template-columns: minmax(0, 1fr) 2.2em 2.2em minmax(0, 1fr);
+}
+.pin-n {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  background: var(--surface-2, transparent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+/* The name over what holds it, rather than beside it: the panel is narrow and
+   "Capture I2C SDA" beside "GPIO 7" leaves room for neither. */
+.pin-side {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  min-width: 0;
+}
+.pin-left {
+  align-items: flex-end;
+  text-align: right;
+  border-right-width: 3px;
+}
+.pin-right {
+  align-items: flex-start;
+  border-left-width: 3px;
+}
+.pin-name {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pin-side .pin-use {
+  font-size: 11px;
+  line-height: 1.3;
+  max-width: 100%;
+}
+/* The left column mirrors the right, so its accent sits on the inside edge. */
+.pin-left.pin-reserved {
+  border-right-color: #e0685f;
+}
+.pin-left.pin-assigned {
+  border-right-color: var(--accent);
+}
+/* Power is worth spotting at a glance but is not a warning, so it is a warm
+   label rather than a red box. */
+.pin-power .pin-name {
+  color: #e0a05f;
+}
+.pin-ground {
+  color: var(--text-muted);
+  opacity: 0.75;
+}
+.pin-nc {
+  opacity: 0.4;
+}
+
+@media (max-width: 560px) {
+  .pin-row {
+    grid-template-columns: minmax(0, 1fr) 1.8em 1.8em minmax(0, 1fr);
+  }
+  .pin-side {
+    padding: 4px 6px;
+    font-size: 12px;
+  }
+  .pin-side .pin-use {
+    display: none;
+  }
+}
+
+.image-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 1px;
+}
+
+.image-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The size/capacity as a subtitle under the name rather than a column beside it,
+ * so a long label (the rescue slot) no longer squeezes or wraps the name. */
+.image-sub {
+  font-size: 0.85em;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.image-eject {
+  margin-bottom: var(--space-3);
+  color: var(--text-muted);
+}
+
+.image-empty {
+  padding: var(--space-2) 0;
+}
+
+.fingerprint {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-raised);
+  color: var(--text-muted);
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: auto;
+}
+
+
+/* WireGuard device public key: a read-only field the operator copies into the
+   hub config, with a Copy button beside it. */
+.pubkey-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+.pubkey-field {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/*
+ * The install/restart veil.
+ *
+ * Translucent rather than opaque: the console underneath is not gone, it is
+ * only unusable for the moment, and hiding it entirely makes a thirty-second
+ * wait feel like a crash.
+ */
+.restart-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3);
+  background: rgb(0 0 0 / 55%);
+  backdrop-filter: blur(3px);
+}
+
+.restart-card {
+  width: min(26rem, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: center;
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-overlay);
+  box-shadow: var(--shadow-panel);
+}
+
+.restart-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.restart-detail {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.restart-count {
+  font-variant-numeric: tabular-nums;
+}
+
+.restart-actions {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.update-banner-bad {
+  background: var(--danger);
+}
+
+.rays {
+  display: block;
+  margin-bottom: calc(-1 * var(--space-2));
+}
+
+.restart-measure {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * What the whole job is, not only the part happening now. Steps already done
+ * stay on the list rather than disappearing: on a wait this long, seeing what
+ * has been got through is half of knowing it is going normally.
+ */
+.restart-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+  text-align: left;
+}
+
+.restart-steps li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.restart-step-mark {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  flex: none;
+}
+
+.restart-step-done {
+  color: var(--text-muted);
+}
+
+.restart-step-done .restart-step-mark {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.restart-step-now .restart-step-mark {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgb(76 154 255 / 25%);
+}
+
+.restart-step-todo {
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+
+/* A schedule row: name on top, its cron and action under it. */
+.sched-desc {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.sched-when {
+  white-space: normal;
+}
+
+/* A faint divider between two blocks of one panel. */
+.panel-rule {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: var(--space-4) 0 var(--space-2);
+}
+
+/* The rate changes width every tick; the button keeps to the right edge so it
+   stays under the pointer. */
+.upload-stats {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.upload-stats .btn {
+  margin-left: auto;
+}
+
+/* An action inside a line of text. */
+.btn-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.btn-link:hover {
+  color: var(--accent-hover);
+}
+
+/* Upload speed across progress (UploadChart.vue). */
+.upload-chart {
+  position: relative;
+  height: 64px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-sunken);
+  overflow: hidden;
+  touch-action: none;
+}
+
+.upload-chart svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.upload-chart-done {
+  fill: var(--accent);
+  opacity: 0.08;
+}
+
+.upload-chart-area {
+  fill: var(--accent);
+  opacity: 0.28;
+}
+
+.upload-chart-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.upload-chart-level {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed var(--text-faint);
+  pointer-events: none;
+}
+
+.upload-chart-level span {
+  position: absolute;
+  right: var(--space-1);
+  bottom: 2px;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-sm);
+  background: var(--bg-raised);
+  color: var(--text);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Near the top there is no room above the line; the label goes under it. */
+.upload-chart-level-high span {
+  top: 2px;
+  bottom: auto;
+}
+
+.upload-chart-cross {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--text-muted);
+  pointer-events: none;
+}
+
+.upload-chart-tip {
+  position: absolute;
+  top: var(--space-1);
+  margin-left: 6px;
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-raised);
+  color: var(--text);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.upload-chart-tip-left {
+  transform: translateX(calc(-100% - 12px));
+}
+
+/* Recordings and screenshots: their own panel on the rail. */
+.capture-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.capture-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+/* A failed upload says why in full: the reason is the useful part. */
+.capture-upfail {
+  white-space: normal;
+  color: var(--danger, #e5534b);
+}
+
+.capture-head-actions {
+  display: flex;
+  gap: var(--space-1);
+}
+
+/* Timelapse: a label, the interval and Start on one line. */
+.capture-timelapse {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Down at the end: it is the rarely used one. */
+.capture-timelapse-end {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
+/* The recording player: over the whole page, the video as large as fits. */
+.player-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  background: rgb(0 0 0 / 70%);
+}
+
+.player {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: min(1200px, 100%);
+  max-height: 100%;
+  padding: var(--space-3);
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+}
+
+.player-head,
+.player-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.player-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.player-screen {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+  background: #000;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.player-screen canvas,
+.player-screen video {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 160px);
+  object-fit: contain;
+}
+
+.player-wait {
+  position: absolute;
+}
+
+/* Keystroke subtitles: large enough to read over a 1080p screen shrunk into the
+   page, and see-through, so the screen behind them still shows. */
+.player-sub {
+  position: absolute;
+  bottom: 7%;
+  max-width: 90%;
+  padding: 4px 14px;
+  color: rgb(255 255 255 / 92%);
+  font-size: clamp(18px, 2.6vw, 34px);
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: pre-line;
+  text-align: center;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 80%);
+  background: rgb(0 0 0 / 40%);
+  border-radius: var(--radius);
+  pointer-events: none;
+}
+
+/* The same look for an MP4's track in the browser's own player. */
+.player-screen video::cue {
+  color: rgb(255 255 255 / 92%);
+  font-size: clamp(18px, 2.6vw, 34px);
+  font-weight: 600;
+  background: rgb(0 0 0 / 40%);
+  text-shadow: 0 1px 3px rgb(0 0 0 / 80%);
+}
+
+.player-seek {
+  flex: 1;
+  min-width: 0;
+}
+
+.player-time {
+  white-space: nowrap;
+}
+
+.capture-kind {
+  flex: none;
+  color: var(--text-muted);
+}
+
+.capture-list .image-text {
+  flex: 1;
+}
+
+.capture-actions {
+  display: flex;
+  flex: none;
+  gap: 2px;
+}
+
+.capture-actions .btn-icon {
+  width: 30px;
+  min-height: 30px;
+}
+
+/* Searching what the screen said, above the list of recordings. */
+.capture-search {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.capture-search input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---- the keyboard drawn on the page ------------------------------------- */
+
+.vk {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2) max(var(--space-3), env(safe-area-inset-right, 0px)) var(--space-3)
+    max(var(--space-3), env(safe-area-inset-left, 0px));
+  background: var(--bg-raised);
+  border-top: 1px solid var(--border);
+}
+
+.vk-head,
+.vk-combos {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.vk-head {
+  justify-content: space-between;
+}
+
+/* The keys and the block beside them stand in one row, and the whole thing
+   stops growing on a wide screen - a keyboard two metres wide helps nobody. */
+.vk-body {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.vk-keys {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.vk-side {
+  display: grid;
+  flex: none;
+  gap: 4px;
+}
+
+.vk-side .vk-key {
+  flex: none;
+}
+
+.vk-row {
+  display: flex;
+  gap: 4px;
+}
+
+/* Keys share the row's width, so the whole keyboard fits a phone as it fits a
+   desktop - the letters just get narrower. */
+.vk-key {
+  flex: 1 1 2.2rem;
+  min-width: 0;
+  min-height: 34px;
+  padding: 0 2px;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--text-sm);
+  background: var(--bg-overlay);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.vk-key:hover {
+  background: var(--bg-hover);
+}
+
+.vk-key:active {
+  background: var(--bg-active);
+}
+
+/* Armed for the next key; locked until pressed again; lit by the target's own
+   lock light. */
+.vk-armed {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.vk-locked {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.vk-lit {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.vk-extra {
+  flex-wrap: wrap;
+}
+
+.vk-hint {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--text-sm);
+}
+
+.vk-head-actions {
+  display: flex;
+  gap: var(--space-1);
+}
+
+/* Floating: a window over the page, dragged by its header, never wider than
+   the screen it has to fit on. */
+.vk-floating {
+  position: fixed;
+  z-index: 55;
+  width: min(96vw, 860px);
+  max-height: 70vh;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+}
+
+.vk-grab {
+  cursor: grab;
+  touch-action: none;
+}
+
+/* Touch: bigger keys, and no long-press menu on a key. */
+@media (pointer: coarse) {
+  .vk-key {
+    min-height: 42px;
+    -webkit-touch-callout: none;
+  }
+}
+
+/* Narrow screens: the rows keep their shape and the keys get slimmer, so the
+   layout a hand knows is still the layout on the glass. */
+@media (max-width: 700px) {
+  .vk {
+    padding: var(--space-2);
+  }
+
+  .vk-key {
+    flex-basis: 1.6rem;
+    font-size: clamp(9px, 2.6vw, var(--text-sm));
+  }
+
+  .vk-hint {
+    display: none;
+  }
+}
+
+/* A phone on its side has little height: the header's buttons go to a column
+   on the right, the keys get lower, and the picture keeps more of the screen. */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 640px) {
+  .vk:not(.vk-floating) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "combos head"
+      "body head";
+    gap: 3px var(--space-2);
+    padding: 4px max(var(--space-2), env(safe-area-inset-right, 0px)) 4px
+      max(var(--space-2), env(safe-area-inset-left, 0px));
+  }
+
+  .vk:not(.vk-floating) .vk-head {
+    grid-area: head;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+  }
+
+  .vk:not(.vk-floating) .vk-hint {
+    display: none;
+  }
+
+  /* Three across, two down: lower than the shortest set of keys (two rows),
+     so the buttons never make the keyboard taller than its keys. */
+  .vk:not(.vk-floating) .vk-head-actions {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 3px;
+  }
+
+  .vk:not(.vk-floating) .vk-head-actions .btn-icon {
+    width: 30px;
+    min-height: 30px;
+  }
+
+  .vk:not(.vk-floating) .vk-combos {
+    grid-area: combos;
+  }
+
+  .vk:not(.vk-floating) .vk-body {
+    grid-area: body;
+    max-width: none;
+  }
+
+  .vk-keys,
+  .vk-row,
+  .vk-side {
+    gap: 3px;
+  }
+
+  .vk-key {
+    min-height: 30px;
+  }
+}
+
+/*
+ * The tinted skin: every key that does not print a character gets a colour of
+ * its own, so a modifier, the function row and the navigation block are found
+ * by shape rather than by reading. The plain skin leaves them all alike.
+ */
+.vk-skin-tinted .vk-k-mod {
+  background: color-mix(in srgb, var(--accent) 18%, var(--bg-overlay));
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+
+.vk-skin-tinted .vk-k-fn {
+  background: color-mix(in srgb, var(--warn) 16%, var(--bg-overlay));
+  border-color: color-mix(in srgb, var(--warn) 40%, var(--border));
+}
+
+.vk-skin-tinted .vk-k-nav {
+  background: color-mix(in srgb, var(--ok) 16%, var(--bg-overlay));
+  border-color: color-mix(in srgb, var(--ok) 40%, var(--border));
+}
+
+.vk-skin-tinted .vk-k-edit {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+.vk-skin-tinted .vk-k-pad {
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg-overlay));
+}
+
+.vk-skin-tinted .vk-k-op {
+  background: color-mix(in srgb, var(--danger) 14%, var(--bg-overlay));
+  border-color: color-mix(in srgb, var(--danger) 38%, var(--border));
+}
+
+.vk-skin-tinted .vk-k-lock,
+.vk-skin-tinted .vk-k-sys {
+  background: color-mix(in srgb, var(--text-faint) 18%, var(--bg-overlay));
+  border-color: var(--border-strong);
+}
+
+/* An armed or locked modifier still wins: it is state, not decoration. */
+.vk-skin-tinted .vk-armed,
+.vk-skin-tinted .vk-locked,
+.vk-skin-tinted .vk-lit {
+  background: var(--bg-active);
+}
+
+.vk-skin-tinted .vk-locked {
+  background: var(--accent);
+}
+
+/* A password field with the eye inside it. */
+.field-with-eye {
+  position: relative;
+  display: block;
+}
+
+.field-with-eye input {
+  width: 100%;
+  padding-right: 38px;
+}
+
+.eye-btn {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  color: var(--text-muted);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.eye-btn:hover {
+  color: var(--text);
+  background: var(--bg-hover);
+}
+
+/* Off the screen but still a real field, so a password manager can read it. */
+.offscreen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* An update started from another session: the same news the one who started it
+   already has, for everyone else watching. */
+.update-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 58;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  background: rgb(0 0 0 / 60%);
+}
+
+.update-card {
+  width: min(420px, 100%);
+  padding: var(--space-4);
+  text-align: center;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+}
+
+.update-bar {
+  height: 6px;
+  margin-top: var(--space-3);
+  background: var(--bg-overlay);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.update-bar span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 200ms ease;
+}
+
+/* The navigation block: the arrows in their inverted T, the editing keys
+   beside them, the way a keyboard has it. */
+/* The arrows keep their inverted T; the editing keys stand beside them. No
+   Delete here - the function row above already has one. */
+.vk-nav {
+  grid-template-areas:
+    "ins home pgup .    up   ."
+    "end pgdn .    left down right";
+  grid-auto-columns: minmax(2.6rem, 3.2rem);
+}
+
+/* With the full rows the arrows are in the keyboard itself, so the block is
+   only what the rows have no room for. */
+.vk-edit {
+  grid-template-columns: repeat(3, minmax(2.6rem, 3.4rem));
+}
+
+/* The number pad, also in its own shape. */
+.vk-pad {
+  grid-template-areas:
+    "num div mul sub"
+    "n7 n8 n9 add"
+    "n4 n5 n6 add"
+    "n1 n2 n3 enter"
+    "n0 n0 dot enter";
+  grid-auto-columns: minmax(2.6rem, 3.2rem);
+}
+
+/* One at a time on a phone: the header's button swaps them, so neither is
+   stacked on the other and the keyboard stays low. */
+@media (max-width: 760px) {
+  .vk-side {
+    flex: 1;
+    justify-content: center;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+
+  .vk-edit {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---- settings: finding one among a hundred ------------------------------ */
+
+/* A heading the device asked for, inside a section. */
+/* The group the overview of features opened Settings at, marked for a moment. */
+.settings-group-flash {
+  animation: settings-group-flash 1.6s ease-out;
+}
+
+@keyframes settings-group-flash {
+  0%,
+  40% {
+    background: color-mix(in srgb, var(--accent) 25%, transparent);
+  }
+  100% {
+    background: transparent;
+  }
+}
+
+.settings-group {
+  margin: var(--space-5) 0 0;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.setting-head-actions {
+  display: flex;
+  gap: 2px;
+  margin-left: auto;
+}
+
+/* The small round buttons beside a setting's name: what it does, and put it
+   back. Quiet until the pointer is on them. */
+.icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  color: var(--text-faint);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.icon-btn:hover:not(:disabled) {
+  color: var(--text);
+  background: var(--bg-hover);
+}
+
+.icon-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ---- settings in a window ------------------------------------------------ */
+
+.settings-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  background: rgb(0 0 0 / 55%);
+}
+
+.settings-window {
+  display: flex;
+  flex-direction: column;
+  width: min(1040px, 100%);
+  height: min(860px, 100%);
+  overflow: hidden;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+}
+
+.settings-window-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.settings-window-head h2 {
+  margin: 0;
+  font-size: var(--text-md);
+}
+
+.settings-window-head .icon-btn {
+  margin-left: auto;
+}
+
+/* Settings opened from the overview of features: the way back to it. */
+.settings-window-head .settings-back {
+  margin-left: auto;
+}
+
+.settings-window-head .settings-back + .icon-btn {
+  margin-left: 0;
+}
+
+/* In the window the sections stand in a column beside the settings; in the rail
+   panel they stay a row of tabs above them. */
+.settings-window .settings {
+  flex: 1;
+  flex-direction: row;
+  gap: 0;
+  min-height: 0;
+}
+
+/* The section list, with the search box over it: search runs across every
+   section, so it sits above them rather than inside one. */
+.settings-window .settings-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 200px;
+  flex: none;
+  padding: var(--space-3);
+  overflow-y: auto;
+  border-right: 1px solid var(--border);
+}
+
+.nav-search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.nav-search .settings-search {
+  flex: 1;
+  min-width: 0;
+}
+
+/* The phone's way in and out of the search; the desktop has the box itself. */
+.nav-search-btn,
+.nav-search-back {
+  display: none;
+}
+
+.settings-window .tabs {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 2px;
+  margin: 0;
+}
+
+.tab-changed {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+}
+
+.tab-count {
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.settings-window .tab {
+  text-align: left;
+}
+
+.settings-window .settings-right {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+}
+
+.settings-window .settings-main {
+  flex: 1;
+  min-height: 0;
+  padding: var(--space-4);
+  overflow-y: auto;
+}
+
+/* Putting every setting back stands apart from the rest. */
+.settings-footer-end {
+  margin-left: auto;
+}
+
+/* What acts on every setting stays put while the settings scroll past it. */
+.settings-window .settings-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  flex: none;
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--border);
+  background: var(--bg-raised);
+}
+
+/* A phone has no room beside anything: the window is the screen. */
+@media (max-width: 720px) {
+  .settings-veil {
+    padding: 0;
+  }
+
+  .settings-window {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .settings-window .settings {
+    flex-direction: column;
+  }
+
+  .settings-window .settings-nav {
+    width: auto;
+    flex-direction: row;
+    align-items: center;
+    padding: var(--space-2) var(--space-3);
+    overflow: visible;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* The box opens in place of the tabs, the whole width. */
+  .settings-nav .nav-search {
+    display: none;
+  }
+
+  .settings-nav .nav-search-btn {
+    display: flex;
+    flex: none;
+  }
+
+  .settings-nav.search-open .nav-search {
+    display: flex;
+    flex: 1;
+  }
+
+  .settings-nav.search-open .nav-search-back {
+    display: flex;
+  }
+
+  .settings-nav.search-open .nav-search-btn,
+  .settings-nav.search-open .tabs {
+    display: none;
+  }
+
+  .tab-changed {
+    margin-bottom: 0;
+    gap: var(--space-1);
+  }
+
+  /* One row that scrolls sideways: wrapped, the sections took four rows of a
+     phone's screen before the first setting. */
+  .settings-window .tabs {
+    flex: 1;
+    min-width: 0;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .settings-window .tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .settings-window .tab {
+    flex: none;
+    white-space: nowrap;
+  }
+}
+
+/* A value the active device profile holds of its own. */
+.badge-profile {
+  border-color: var(--accent);
+  color: var(--accent);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* A button's name, shown on a long press on a phone (ui/touchLabels.ts). */
+.touch-label {
+  position: fixed;
+  z-index: 1000;
+  max-width: min(320px, calc(100vw - 16px));
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bg-overlay);
+  box-shadow: var(--shadow-pop);
+  color: var(--text);
+  font-size: var(--text-sm);
+  pointer-events: none;
+}
+
+/* The last keys sent to the target, newest on the right and brightest. It takes
+   only the room left in the bar (width 0, then grow), so it never wraps the bar
+   onto a second row: when space runs out the oldest keys are cut on the left. */
+.actionbar-left-grow {
+  flex: 1 1 auto;
+}
+
+.key-echo {
+  display: inline-flex;
+  flex: 1 1 auto;
+  width: 0;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 32px);
+  font-size: var(--text-xs);
+}
+
+.key-echo-key {
+  padding: 0 5px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+
+.key-echo-key:last-child {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+/* A key cap, everywhere a key is named: <Keys combo="Ctrl+K"/> or [[Ctrl+K]] in KeyText. */
+kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0 5px;
+  border: 1px solid var(--border-strong);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--bg-raised);
+  color: var(--text);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.85em;
+  line-height: 1.45;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.keys {
+  white-space: nowrap;
+  color: var(--text-muted);
+}

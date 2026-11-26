@@ -1,0 +1,147 @@
+{
+  "video": {
+    "compiled": true,
+    "available": true,
+    "enabled": true,
+    "active": true
+  },
+  "mjpeg": {
+    "compiled": true,
+    "available": true,
+    "enabled": true,
+    "active": true
+  },
+  "h264": {
+    "compiled": true,
+    "available": true,
+    "enabled": true,
+    "active": true
+  },
+  "hid": {
+    "compiled": true,
+    "available": true,
+    "enabled": true,
+    "active": true
+  },
+  "msc": {
+    "compiled": true,
+    "available": true,
+    "enabled": false,
+    "active": false,
+    "setting": "msc_enable"
+  },
+  "atx": {
+    "compiled": true,
+    "available": true,
+    "enabled": true,
+    "active": true,
+    "setting": "atx_enable"
+  },
+  "wol": {
+    "compiled": true,
+    "available": true,
+    "enabled": true,
+    "active": true
+  },
+  "audio": {
+    "compiled": false,
+    "available": false,
+    "enabled": false,
+    "active": false,
+    "setting": "aud_enable",
+    "reason": "not built into this firmware"
+  },
+  "https": {
+    "compiled": true,
+    "available": true,
+    "enabled": true,
+    "active": true,
+    "setting": "sec_https"
+  },
+  "ota": {
+    "compiled": true,
+    "available": true,
+    "enabled": true,
+    "active": true
+  },
+  "net_static": {
+    "compiled": true,
+    "available": true,
+    "enabled": true,
+    "active": true
+  },
+  "wireguard": {
+    "compiled": true,
+    "available": true,
+    "enabled": false,
+    "active": false,
+    "setting": "wg_enable"
+  },
+  "tailscale": {
+    "compiled": true,
+    "available": true,
+    "enabled": true,
+    "active": true,
+    "setting": "ts_enable"
+  },
+  "wifi": {
+    "compiled": false,
+    "available": false,
+    "enabled": false,
+    "active": false,
+    "reason": "not built into this firmware"
+  },
+  "display": {
+    "compiled": false,
+    "available": false,
+    "enabled": false,
+    "active": false,
+    "setting": "disp_enable",
+    "reason": "not built into this firmware"
+  },
+  "runbooks": {
+    "compiled": true,
+    "available": true,
+    "enabled": true,
+    "active": true
+  },
+  "scheduler": {
+    "compiled": true,
+    "available": true,
+    "enabled": true,
+    "active": true
+  },
+  "notify": {
+    "compiled": true,
+    "available": true,
+    "enabled": true,
+    "active": true
+  },
+  "cec": {
+    "compiled": true,
+    "available": true,
+    "enabled": true,
+    "active": true,
+    "setting": "cec_enable"
+  },
+  "serial": {
+    "compiled": true,
+    "available": true,
+    "enabled": true,
+    "active": true,
+    "setting": "ser_enable"
+  },
+  "netlog": {
+    "compiled": true,
+    "available": true,
+    "enabled": true,
+    "active": true,
+    "setting": "nc_enable"
+  },
+  "edid": {
+    "compiled": true,
+    "available": true,
+    "enabled": true,
+    "active": true
+  }
+}

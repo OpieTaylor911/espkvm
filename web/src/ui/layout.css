@@ -1,0 +1,906 @@
+/* Console layout: status strip, rail, stage, action bar. */
+
+.console {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* ---- status strip ------------------------------------------------------- */
+
+.statusbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  /* Grow into the top safe area (notch / status bar) in a standalone PWA so the
+     bar's background reaches the screen edge and its content stays below the
+     notch. env() is 0 outside a safe-area context, so this is a no-op in a normal
+     browser tab. Horizontal insets cover a landscape notch. */
+  height: calc(var(--bar-height) + env(safe-area-inset-top, 0px));
+  padding: env(safe-area-inset-top, 0px) max(var(--space-3), env(safe-area-inset-right, 0px)) 0
+    max(var(--space-3), env(safe-area-inset-left, 0px));
+  background: var(--bg-raised);
+  border-bottom: 1px solid var(--border);
+  flex: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.statusbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* The mark is drawn rather than set: it is the same grid as the favicon, so
+   the tab and the console carry one identity. currentColor keeps it correct in
+   both themes. */
+.brand {
+  flex: none;
+  width: min(120px, 18vw);
+  height: auto;
+  max-height: calc(var(--bar-height) - var(--space-2));
+  object-fit: contain;
+  color: var(--text);
+}
+
+.stat {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+.statusbar-spacer {
+  flex: 1;
+}
+
+/* ---- rail --------------------------------------------------------------- */
+
+.body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  width: var(--rail-width);
+  padding: var(--space-2) 0;
+  background: var(--bg-raised);
+  border-right: 1px solid var(--border);
+  flex: none;
+  /* A low window (a phone on its side with the keyboard open) has less height
+     than the buttons need: they scroll inside the rail instead of spilling
+     over whatever is under it. */
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.rail > * {
+  flex-shrink: 0;
+}
+
+.rail-spacer {
+  flex: 1;
+}
+
+.rail-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+}
+
+.rail-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.rail-btn-active {
+  background: var(--bg-active);
+  border-color: var(--border-strong);
+  color: var(--accent);
+}
+
+.rail-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* The floating windows, under the panels. */
+.rail-sep {
+  width: 20px;
+  height: 1px;
+  margin: var(--space-1) 0;
+  background: var(--border);
+}
+
+/* The disc button while a medium is in. */
+.rail-btn {
+  position: relative;
+}
+
+.rail-btn-dot::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* On the black screen of a target that is off. */
+.power-off-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5, 24px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-raised);
+  color: var(--text);
+}
+
+/* The ESP-KVM Tools button before the program has said hello. */
+.rail-btn-idle {
+  opacity: 0.55;
+}
+
+/* Only where the rail cannot hold them: a phone held upright. */
+.narrow-only {
+  display: none !important;
+}
+
+@media (max-width: 640px) {
+  .rail-win {
+    display: none !important;
+  }
+
+  .ab-more-open > .narrow-only {
+    display: inline-flex !important;
+  }
+}
+
+/* ---- stage and panel ---------------------------------------------------- */
+
+.stage {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  /* A flex item will not shrink below its content unless told to, and on a
+     phone the rail sits above this in a column - so the picture's own height
+     could push the stage taller than the screen. The panel is measured against
+     the stage, so it grew too, its list never needed to scroll, and the drag
+     went to the browser instead. */
+  min-height: 0;
+  background: var(--bg-sunken);
+}
+
+/* In touch mode the screen is a trackpad: keep the browser from turning a
+   swipe or pinch into a page scroll or zoom before the gesture handler sees it. */
+.stage-touch canvas,
+.stage-touch img {
+  touch-action: none;
+}
+
+/* The picture and everything drawn over it. Its own box, so "centred" means
+   centred on the picture even when a pinned panel has taken part of the stage. */
+.stage-view {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* The panel floats over the picture instead of shrinking it: a KVM screen that
+   resizes whenever a panel opens forces the operator to re-find everything.
+   Pinning is the other bargain - on a wide screen there is room for both, and
+   then covering the target is the worse of the two - and it turns the panel from
+   something over the stage into part of it. */
+.stage {
+  display: flex;
+}
+
+.stage-pinned > .panel {
+  position: static;
+  flex: 0 0 auto;
+  /* Beside the rail it belongs to, whichever end of the row that is. */
+  order: -1;
+  box-shadow: none;
+}
+
+.panel {
+  position: absolute;
+  /* Above the touch controls, which carry a z-index of their own and would
+     otherwise paint over the panel whatever the DOM order says. */
+  z-index: 10;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(var(--panel-width), 100%);
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-overlay);
+  border-right: 1px solid var(--border);
+  box-shadow: var(--shadow-panel);
+}
+
+/* Rail and its panels are one unit; the ui_side setting flips the unit to the
+   right - the rail moves over (row-reverse) and the panel opens beside it. */
+.body.layout-right {
+  flex-direction: row-reverse;
+}
+
+.layout-right .rail {
+  border-right: none;
+  border-left: 1px solid var(--border);
+}
+
+.layout-right .panel {
+  left: auto;
+  right: 0;
+  border-right: none;
+  border-left: 1px solid var(--border);
+}
+
+/* With the rail on the right the pinned panel belongs beside it, so the row
+   turns around rather than the panel jumping to the far side. */
+.layout-right .stage-pinned {
+  flex-direction: row-reverse;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--border);
+  flex: none;
+}
+
+.panel-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  /* Keep the drag here even at the ends of the list, or the browser takes it
+     over and turns it into a page pull. */
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  padding: var(--space-3);
+}
+
+/* ---- action bar --------------------------------------------------------- */
+
+.actionbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  /* Wrap rather than push the page wider than the viewport: on a phone the
+     controls did not fit on one row and the overflow stretched the whole page,
+     which then scrolled under touch. A fixed height would clip a wrapped row, so
+     grow to fit instead. */
+  flex-wrap: wrap;
+  row-gap: var(--space-1);
+  min-height: var(--bar-height);
+  /* Extend past the bottom safe area (home indicator / gesture bar) in a
+     standalone PWA so the bar is not clipped and its content stays above the
+     indicator; horizontal insets cover a landscape notch. env() is 0 in a normal
+     browser tab. */
+  padding: var(--space-1) max(var(--space-3), env(safe-area-inset-right, 0px))
+    calc(var(--space-1) + env(safe-area-inset-bottom, 0px))
+    max(var(--space-3), env(safe-area-inset-left, 0px));
+  background: var(--bg-raised);
+  border-top: 1px solid var(--border);
+  flex: none;
+}
+
+.actionbar-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+  /* Allow the left group to shrink so it never forces horizontal overflow. */
+  min-width: 0;
+}
+
+.actionbar-right {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* The overflow menu: the bar itself when there is room. */
+.ab-more {
+  display: contents;
+}
+
+.ab-more-btn,
+.ab-more-backdrop {
+  display: none;
+}
+
+/* A narrow screen, or a phone on its side: little height to spare, so the
+   bar keeps to one row and the rest goes behind "More". */
+@media (max-width: 640px), (max-height: 500px) {
+  .actionbar {
+    position: relative;
+  }
+
+  .ab-more-btn {
+    display: inline-flex;
+  }
+
+  .ab-more-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 59;
+  }
+
+  .ab-more {
+    display: none;
+    position: absolute;
+    right: max(var(--space-3), env(safe-area-inset-right, 0px));
+    bottom: calc(100% + 6px);
+    z-index: 60;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    max-width: calc(100vw - 2 * var(--space-3));
+    padding: var(--space-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-raised);
+    box-shadow: var(--shadow, 0 8px 24px rgba(0, 0, 0, 0.4));
+  }
+
+  .ab-more.ab-more-open {
+    display: flex;
+  }
+
+  /* Open, it is a list: an icon alone says little on a phone, where nothing
+     shows a tooltip. The words come from data-label. */
+  .ab-more.ab-more-open {
+    flex-direction: column;
+    align-items: stretch;
+    min-width: 200px;
+  }
+
+  .ab-more-open > .btn {
+    justify-content: flex-start;
+    width: auto;
+    min-height: 38px;
+    padding: 0 var(--space-3);
+    gap: var(--space-2);
+  }
+
+  .ab-more-open > .btn[data-label]::after {
+    content: attr(data-label);
+  }
+}
+
+/* Wide: the Capture and Screen text buttons with their lists. Narrow: the
+   single buttons, in the More list where each has its words. */
+.menu-only {
+  display: none !important;
+}
+
+/* Buttons pinned from the Input panel, and the line that ends them. */
+.quick-btn {
+  font-family: var(--font-mono, monospace);
+}
+
+.quick-sep {
+  width: 1px;
+  align-self: stretch;
+  margin: 4px var(--space-1);
+  background: var(--border);
+}
+
+@media (max-width: 640px), (max-height: 500px) {
+  .wide-only {
+    display: none !important;
+  }
+
+  .ab-more-open > .menu-only {
+    display: inline-flex !important;
+  }
+}
+
+/* The keyboard-LED indicators are the least essential thing in the bar; drop
+   them first on a narrow screen so the controls fit on one row. span.leds:
+   components.css comes later and sets .leds itself. */
+@media (max-width: 640px), (max-height: 500px) {
+  span.leds {
+    display: none;
+  }
+}
+
+/* ---- screen ------------------------------------------------------------- */
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+}
+
+.screen-img {
+  display: block;
+  background: #000;
+}
+
+/* Both sizing modes fill the stage and letterbox the picture inside it; they
+   differ on what to do with a picture smaller than the stage. "fit" leaves it
+   at its own size - a 640x480 screen blown up over a 4K monitor is a blurry
+   mess - and "stretch" enlarges it to the stage, which is what a full-screen
+   console looks like. Either way anything too big shrinks to fit. */
+.screen-fit {
+  width: 100%;
+  height: 100%;
+  object-fit: scale-down;
+}
+
+.screen-stretch {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.screen-actual {
+  max-width: none;
+  max-height: none;
+}
+
+/* A phone held upright: the picture is wider than tall, so it would sit in the
+   middle of a tall stage with black above and below. At the top, the free
+   space is all in one piece under it, for the thumb (touch mode works there
+   too). Centred again while zoomed, where the pan is worked out from the
+   middle. pictureRect() reads this, so the pointer follows. */
+@media (max-width: 640px) and (orientation: portrait) {
+  .screen:not(.screen-zoomed) {
+    align-items: flex-start;
+  }
+
+  .screen:not(.screen-zoomed) .screen-fit,
+  .screen:not(.screen-zoomed) .screen-stretch {
+    object-position: 50% 0%;
+  }
+}
+
+.screen-engaged {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* The selectable text layer over a text-mode screen. The characters are
+   invisible - the picture underneath is the thing being read - but they are
+   real text, so the browser gives selection and copy for free. Highlighting on
+   selection is the only visible part. */
+.screen-text {
+  position: absolute;
+  white-space: pre;
+  color: transparent;
+  cursor: text;
+  user-select: text;
+  overflow: hidden;
+}
+
+.screen-text ::selection,
+.screen-text::selection {
+  background: color-mix(in srgb, var(--accent) 45%, transparent);
+  color: transparent;
+}
+
+/* Text mode hides the picture without taking it out of the layout: the text
+   layer is placed against the picture's box, so the box has to stay. */
+.screen-img-blank {
+  visibility: hidden;
+}
+
+/* Text mode: the same layer, shown instead of the picture rather than over it.
+   A screen is two kilobytes of characters, so this is the way to work on a
+   machine over a link that will not carry video. Deliberately an extra way to
+   look, not a replacement - the picture is still what a KVM is for. */
+.screen-text-solid {
+  color: var(--text);
+  background: #000;
+}
+
+.screen-text-solid ::selection,
+.screen-text-solid::selection {
+  background: color-mix(in srgb, var(--accent) 55%, transparent);
+  color: var(--text);
+}
+
+/* What the target draws the other way round - the row a menu is sitting on.
+   Invisible over the picture, because the picture already shows it; in text
+   mode it is the only thing that says where you are. */
+.screen-text-solid .screen-text-mark {
+  background: var(--text);
+  color: #000;
+}
+
+.screen-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-sunken);
+}
+
+.screen-message {
+  max-width: 380px;
+  padding: var(--space-5);
+  text-align: center;
+}
+
+.screen-reconnect {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+}
+.screen-reconnect p {
+  width: 100%;
+  margin: 0;
+}
+
+.screen-message-icon {
+  display: inline-flex;
+  margin-bottom: var(--space-3);
+  color: var(--text-faint);
+}
+
+.screen-message h2 {
+  margin-bottom: var(--space-2);
+}
+
+/* Invitation to take control; deliberately unobtrusive once the picture is up. */
+.screen-engage {
+  position: absolute;
+  left: 50%;
+  bottom: var(--space-5);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--bg-overlay) 88%, transparent);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  box-shadow: var(--shadow-pop);
+  backdrop-filter: blur(6px);
+}
+
+.screen-engage:hover {
+  border-color: var(--accent);
+}
+
+/* Somebody clicked the picture expecting that to take control. Point at the
+   thing that does. */
+.screen-engage-nudge {
+  border-color: var(--accent);
+  animation: engage-nudge 0.55s ease-in-out;
+}
+
+@keyframes engage-nudge {
+  0%, 100% { transform: translateX(-50%) scale(1); }
+  15% { transform: translateX(calc(-50% - 7px)) scale(1.05); }
+  40% { transform: translateX(calc(-50% + 7px)) scale(1.05); }
+  65% { transform: translateX(calc(-50% - 4px)) scale(1.02); }
+  85% { transform: translateX(calc(-50% + 2px)) scale(1); }
+}
+
+/* The demo asks for a control by name; this is the console pointing at it.
+   Slow on purpose - it should read as "over here", not as an alarm. */
+.asking {
+  border-color: var(--accent);
+  animation: asking 1.8s ease-in-out infinite;
+}
+
+@keyframes asking {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); }
+  50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 0%, transparent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen-engage-nudge,
+  .asking {
+    animation: none;
+  }
+}
+
+.screen-engage-hint {
+  font-size: var(--text-xs);
+  color: var(--text-faint);
+}
+
+/* Shown centred over the picture when another browser holds the control
+   session; the button asks the device to hand control here. */
+.screen-notice {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  text-align: center;
+  padding: var(--space-4);
+  background: color-mix(in srgb, var(--bg-sunken) 55%, transparent);
+  backdrop-filter: blur(2px);
+  color: var(--text);
+}
+
+/* ---- fatal -------------------------------------------------------------- */
+
+.fatal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.fatal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  height: 100%;
+  padding: var(--space-5);
+  text-align: center;
+}
+
+/* ---- narrow screens ------------------------------------------------------ */
+
+@media (max-width: 640px) {
+  /* The status bar is tight on a phone: keep the online state, resolution, the
+     version widget and the theme toggle; the rest of the video stats live in the
+     Video panel. Also tighten the spacing. */
+  .statusbar {
+    gap: var(--space-2);
+  }
+
+  .hide-narrow {
+    display: none;
+  }
+
+  .panel {
+    width: 100%;
+  }
+
+  /* No room to pin anything beside a panel that is the whole width. */
+  .stage-pinned > .panel {
+    position: absolute;
+  }
+
+  .rail {
+    flex-direction: row;
+    width: auto;
+    height: 44px;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .body,
+  .body.layout-right {
+    flex-direction: column;
+  }
+
+  .layout-right .rail {
+    border-left: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+/* The "all keys are captured" line, over the top of the picture. Small, quiet
+   and out of the way: it is a reminder, not a notice, and it sits while a whole
+   session runs. */
+.screen-keylock {
+  position: absolute;
+  top: var(--space-2);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px var(--space-3);
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--text-muted);
+  background: color-mix(in srgb, var(--bg-sunken) 75%, transparent);
+  pointer-events: none;
+}
+
+/* ---- full screen without the bars (ui/immersive.ts) --------------------- */
+
+/* The bars leave the flow and slide off the edges; shown, they come back over
+   the picture rather than beside it, so the video keeps its size. */
+.console.immersive .statusbar,
+.console.immersive .actionbar,
+.console.immersive .rail {
+  position: fixed;
+  z-index: 30;
+  transition: transform 0.18s ease;
+}
+
+.console.immersive .statusbar {
+  top: 0;
+  left: 0;
+  right: 0;
+  transform: translateY(-100%);
+}
+
+.console.immersive .actionbar {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  transform: translateY(100%);
+}
+
+.console.immersive .rail {
+  top: var(--bar-height);
+  bottom: var(--bar-height);
+  left: 0;
+  transform: translateX(-100%);
+}
+
+.console.immersive .layout-right .rail {
+  left: auto;
+  right: 0;
+  transform: translateX(100%);
+}
+
+.console.immersive.bars-shown .statusbar,
+.console.immersive.bars-shown .actionbar,
+.console.immersive.bars-shown .rail {
+  transform: none;
+  box-shadow: 0 0 24px rgb(0 0 0 / 45%);
+}
+
+/* With the bars gone the picture would reach the camera cutout and the round
+   corners of a phone. env() is 0 where there is no cutout. */
+.console.immersive .stage {
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px);
+}
+
+/* The picture's row is a size container for the touch column beside it
+   (TouchControls.vue), which picks how many buttons stand across by its height. */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 640px) {
+  .body {
+    container: picture-row / size;
+  }
+}
+
+/* The touch column beside the picture keeps clear of a cutout on that side itself. */
+.console.immersive .stage:has(+ .touch-side) {
+  padding-right: 0;
+}
+
+/* The way back for a finger: a small tab at the top edge. */
+.immersive-handle {
+  position: fixed;
+  z-index: 31;
+  top: env(safe-area-inset-top, 0px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 64px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+  background: color-mix(in srgb, var(--bg-raised) 70%, transparent);
+  color: var(--text-muted);
+  opacity: 0.55;
+  cursor: pointer;
+}
+
+.immersive-handle:hover,
+.immersive-handle:focus-visible {
+  opacity: 1;
+}
+
+/* Only where the input is a finger: with a mouse, Esc and the bars do it. */
+.immersive-exit {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .immersive-exit {
+    position: fixed;
+    z-index: 31;
+    top: calc(8px + env(safe-area-inset-top, 0px));
+    right: calc(8px + env(safe-area-inset-right, 0px));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--bg-raised) 70%, transparent);
+    color: var(--text);
+    opacity: 0.6;
+    cursor: pointer;
+  }
+}
+
+/* The touch column (a phone on its side) stands at the right edge: the exit
+   button moves to the top left, where the rail has slid away. */
+.console.immersive:has(.touch-side) .immersive-exit {
+  left: calc(8px + env(safe-area-inset-left, 0px));
+  right: auto;
+}
+
+@media (max-width: 640px) {
+  /* On a phone the rail is a row under the status strip. */
+  .console.immersive .rail {
+    top: var(--bar-height);
+    bottom: auto;
+    left: 0;
+    right: 0;
+    transform: translateY(calc(-100% - var(--bar-height)));
+  }
+
+  .console.immersive .layout-right .rail {
+    transform: translateY(calc(-100% - var(--bar-height)));
+  }
+}
+
+/* The picture and its text layer, as one thing to zoom in touch mode. */
+.screen-zoom {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.screen-zoomed {
+  overflow: hidden;
+}
+
+/* How far the picture is zoomed in; a tap shows all of it again. */
+.screen-zoom-chip {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  padding: 2px var(--space-3);
+  border: 0;
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--text);
+  background: color-mix(in srgb, var(--bg-sunken) 75%, transparent);
+  cursor: pointer;
+}

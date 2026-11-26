@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- interactive-widget: on Chromium the keyboard then shrinks the layout
+         viewport itself, so dvh already accounts for it and the measuring in
+         keyboardInset.ts has nothing left to correct. Browsers that do not know
+         the key ignore it, and there the measuring does the work. -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" href="./favicon.ico" sizes="any" />
+    <!-- Installable PWA: run full-screen and standalone from the home screen,
+         which also removes the mobile browser's toolbars that were shrinking the
+         usable area. The manifest, worker and icons are served by the device. -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#0e1116" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="K7BAT KVM" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <title>K7BAT KVM</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script>
+      /* Register the service worker so the console is installable. Failures are
+         ignored - the app works fine without it, just not as an installed PWA. */
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("/sw.js").catch(() => {});
+        });
+      }
+      /* The worker puts the count of unseen notifications on the installed
+         app's icon. Looking at the console is seeing them. */
+      if ("clearAppBadge" in navigator) {
+        const seen = () => {
+          if (!document.hidden) navigator.clearAppBadge().catch(() => {});
+        };
+        seen();
+        document.addEventListener("visibilitychange", seen);
+      }
+    </script>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
