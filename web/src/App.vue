@@ -53,7 +53,7 @@ import SerialPanel from "./components/SerialPanel.vue";
 import ToolsPanel from "./components/ToolsPanel.vue";
 import LogPanel from "./components/LogPanel.vue";
 import SettingsPanel from "./components/SettingsPanel.vue";
-import { pictureOf } from "./ui/picture";
+import { downloadScreenshot, pictureOf } from "./ui/picture";
 import { pipSupported, pipWindow, togglePip } from "./ui/pip";
 import { findScreen } from "./ui/screenCalib";
 import { measureLatency } from "./ui/latency";
@@ -154,6 +154,7 @@ const schema = ref<Setting[]>([]);
 const sections = ref<SettingSection[]>([]);
 const values = ref<Values>({});
 const caps = ref<Record<string, Capability>>({});
+const usbCaptureActive = ref(false);
 const status = ref<VideoStatus | null>(null);
 const system = ref<SystemInfo | null>(null);
 /* Set once the running firmware version stops matching the one this page loaded
@@ -227,7 +228,7 @@ function onAreaDone() {
    that never answered, or a pipeline that could not start. Different from "no
    signal", which means the board is there and the target is quiet. */
 const videoBlocked = computed(() =>
-  caps.value.video && !caps.value.video.available
+  !usbCaptureActive.value && caps.value.video && !caps.value.video.available
     ? caps.value.video.reason
       ? t(caps.value.video.reason)
       : t("The capture path did not start.")
@@ -268,7 +269,12 @@ let textStreamPushes = true;
  * at 99% - arrived with Select and Copy greyed out. Firmware without the field
  * says nothing, and nothing means no.
  */
-const textModeLikely = computed(() => status.value?.textMode === true);
+const localFramesBlocked = computed(() => {
+  if (!usbCaptureActive.value) return null;
+  const reason = caps.value.local_frames?.reason;
+  return reason ? t(reason) : t("Screen analysis and MJPEG are unavailable during USB screen sharing.");
+});
+const textModeLikely = computed(() => !localFramesBlocked.value && status.value?.textMode === true);
 
 /*
  * Two ways a text screen stops being one, and both have to hand the picture
@@ -297,7 +303,8 @@ function applyScreenText(text: ScreenText | null) {
 
 async function refreshScreenText(): Promise<ScreenText | null> {
   try {
-    applyScreenText(await loadScreenText());
+    const reading = await loadScreenText();
+    applyScreenText(localFramesBlocked.value ? null : reading);
   } catch {
     applyScreenText(null);
   }
@@ -305,6 +312,10 @@ async function refreshScreenText(): Promise<ScreenText | null> {
 }
 
 async function copyScreenText() {
+  if (localFramesBlocked.value) {
+    toast.info(localFramesBlocked.value);
+    return;
+  }
   const text = await refreshScreenText();
   if (!text) {
     toast.info(t("Nothing to copy: this screen is not made of text"));
@@ -390,6 +401,10 @@ function keepScreenTextFresh() {
 }
 
 async function toggleSelectText() {
+  if (localFramesBlocked.value) {
+    toast.info(localFramesBlocked.value);
+    return;
+  }
   if (selectingText.value) {
     selectingText.value = false;
     keepScreenTextFresh();
@@ -455,6 +470,10 @@ function leaveTextView() {
  *   answer on a desktop, not a thing worth a toast every few seconds.
  */
 async function enterTextView(auto = false): Promise<boolean> {
+  if (localFramesBlocked.value) {
+    if (!auto) toast.info(localFramesBlocked.value);
+    return false;
+  }
   if (textView.value) return true;
   if (auto && paused.value) return false;
   if (!(await refreshScreenText())) {
@@ -575,9 +594,10 @@ useWakeLock(computed(() => Boolean(status.value?.signal) && !paused.value && !up
 const connDetail = ref<string | null>(null);
 const theme = ref<"dark" | "light">("dark");
 const surface = ref<HTMLElement | null>(null);
+const screenView = ref<InstanceType<typeof ScreenView> | null>(null);
 
 const engageMode = computed(
-  () => (enumName(schema.value, values.value, "ptr_engage") as "click" | "hover") ?? "click",
+  () => (enumName(schema.value, values.value, "ptr_engage") as "click" | "hover" | "anywhere") ?? "click",
 );
 const pointerMode = computed(
   () =>
@@ -980,6 +1000,18 @@ const input = useInput({
   onDisengage: () => (engaged.value = false),
 });
 
+watch(() => input.target.value.usbVideo, (usingUsb) => {
+  usbCaptureActive.value = Boolean(usingUsb);
+  if (ready.value) void loadCapabilities().then((c) => (caps.value = c)).catch(() => {});
+  if (usingUsb) {
+    selectingText.value = false;
+    leaveTextView();
+    keepScreenTextFresh();
+    applyScreenText(null);
+    areaDrawing.value = false;
+  }
+}, { immediate: true });
+
 /* Several screens on the target: see ptr_desk_w in the settings. The capture
    size is the screen's own size. */
 const findingScreen = ref(false);
@@ -1334,9 +1366,7 @@ const h264Blocked = computed(() => {
 });
 
 /*
- * Recording and screenshots go to the microSD card on the device, so they carry
- * on without this tab - the buttons only start, stop and show what is running.
- * Both read their state from the video status the console polls anyway.
+ * Recordings and HDMI screenshots go to the device's microSD card.
  */
 const record = computed(() => status.value?.record ?? null);
 /* Bumped whenever a file lands on the card, so an open list refreshes itself. */
@@ -1449,12 +1479,24 @@ function span(seconds: number): string {
 const captureItems = computed(() => {
   if (signedInToWatch.value) return { shot: false, clip: false, rec: false };
   return {
-    shot: Boolean(status.value && status.value.screenshotBlocked !== undefined) && uiShown("screenshot"),
+    shot: (usbCaptureActive.value || status.value?.screenshotBlocked !== undefined) && uiShown("screenshot"),
     clip: Boolean(record.value && clipState.value) && uiShown("clip"),
     rec: Boolean(record.value) && uiShown("record"),
   };
 });
 const captureAny = computed(() => captureItems.value.shot || captureItems.value.clip || captureItems.value.rec);
+const screenshotBlocked = computed(() => {
+  if (!usbCaptureActive.value) {
+    return status.value?.screenshotBlocked ? t(status.value.screenshotBlocked) : null;
+  }
+  if (updateHoldsStream.value) return t("Video paused for the update");
+  if (paused.value) return t("Video paused");
+  return screenView.value?.screenshotCanvas ? null : t("There is no picture to watch yet");
+});
+const screenshotLabel = computed(() => usbCaptureActive.value ? t("Download screenshot") : t("Screenshot"));
+const screenshotTitle = computed(() =>
+  usbCaptureActive.value ? screenshotLabel.value : t("Save a screenshot to the microSD card (SCREENSHOTS)"),
+);
 const textAny = computed(() => uiShown("select") || uiShown("copy"));
 
 const clipState = computed(() => {
@@ -1522,12 +1564,24 @@ async function clip() {
 
 async function screenshot() {
   if (shotBusy.value) return;
+  if (screenshotBlocked.value) {
+    toast.error(screenshotBlocked.value);
+    return;
+  }
+  const usb = usbCaptureActive.value;
   shotBusy.value = true;
   try {
+    if (usb) {
+      const canvas = screenView.value?.screenshotCanvas;
+      if (!canvas || !await downloadScreenshot(canvas)) toast.error(t("Could not download the screenshot"));
+      return;
+    }
     toast.info(t("Screenshot saved to {file}", { file: await takeScreenshot() }));
     capturesChanged.value++;
   } catch (err) {
-    toast.error(err instanceof Error ? t(err.message) : String(err));
+    toast.error(usb
+      ? t("Could not download the screenshot")
+      : err instanceof Error ? t(err.message) : String(err));
   } finally {
     shotBusy.value = false;
   }
@@ -1558,7 +1612,7 @@ async function setCodec(name: "mjpeg" | "h264") {
    lit, "idle" is present-but-inactive (HDMI cable up, no picture), "off" is
    nothing. */
 type Conn = {
-  id: "hdmi" | "usb" | "sd" | "ethernet" | "wifi" | "ap" | "vpn" | "mqtt" | "mem";
+  id: "hdmi" | "usb-video" | "usb" | "sd" | "ethernet" | "wifi" | "ap" | "vpn" | "mqtt" | "mem";
   title: string;
   state: "on" | "idle" | "off";
 };
@@ -1806,8 +1860,13 @@ async function copyAddr(value: string) {
 }
 
 const conns = computed<Conn[]>(() => {
+  const usbVideoActive = online.value && Boolean(input.target.value.usbVideo);
   const list: Conn[] = [
-    {
+    usbVideoActive ? {
+      id: "usb-video",
+      title: t("USB screen sharing"),
+      state: status.value?.signal ? "on" : "idle",
+    } : {
       id: "hdmi",
       title: online.value
         ? status.value?.signal
@@ -2393,7 +2452,7 @@ const paletteCommands = computed<Command[]>(() => {
 
   /* Capture and text */
   const cap = captureItems.value;
-  if (cap.shot) add({ id: "cap:shot", title: t("Screenshot"), group: t("Capture"), keywords: "photo picture save", run: () => screenshot() });
+  if (cap.shot) add({ id: "cap:shot", title: screenshotLabel.value, group: t("Capture"), keywords: "photo picture save", run: () => screenshot() });
   if (cap.clip && clipState.value) add({ id: "cap:clip", title: t("Save clip"), group: t("Capture"), keywords: "dashcam", run: () => clip() });
   if (cap.rec && record.value) add({ id: "cap:rec", title: record.value.on ? t("Stop recording") : t("Start recording"), group: t("Capture"), keywords: "video record", run: () => toggleRecording() });
   if (uiShown("select")) add({ id: "text:select", title: selectingText.value ? t("Stop selecting text") : t("Select text on the screen"), group: t("Screen text"), run: () => toggleSelectText() });
@@ -2500,10 +2559,10 @@ function onEngage(e: PointerEvent) {
   input.engageFromPointer(e);
 }
 
-/* Clicking the picture does not take control - the first click would land on
-   the target before you had it - so the invitation is a button. People click the
-   picture anyway and nothing happens, which reads as broken; wave the button at
-   them instead. */
+/* In "Click" mode a click on the picture does not take control - the invitation
+   is the button - so wave the button instead of doing nothing. "Click anywhere"
+   takes the click on the picture itself: the engaging click only moves the
+   pointer (engageFromPointer), so nothing is clicked on the target by it. */
 /*
  * A pinned panel takes its space from the picture instead of covering it. Off by
  * default, because a picture that resizes whenever a panel opens makes you find
@@ -2537,6 +2596,10 @@ function nudgeEngage(e: PointerEvent) {
   const el = e.target as HTMLElement | null;
   /* Only the picture: not the panels, and not the invitation itself. */
   if (el?.closest(".panel, .screen-engage, .screen-notice, .touch-controls")) return;
+  if (engageMode.value === "anywhere" && el?.closest(".stage-view")) {
+    onEngage(e);
+    return;
+  }
   clearTimeout(engageNudgeId);
   /* Off and on again so a second click restarts the animation. Through nextTick
      rather than a frame: a browser that is not painting this tab would hold a
@@ -2846,6 +2909,7 @@ const LED_BITS: Array<[number, string]> = [
         :text-available="textModeLikely"
         :video-blocked="videoBlocked"
         :h264-blocked="h264Blocked"
+        :local-frames-blocked="localFramesBlocked"
         :latency="latencyText"
         :measuring="measuringLatency"
         @set-codec="setCodec"
@@ -3048,12 +3112,14 @@ const LED_BITS: Array<[number, string]> = [
       >
         <div class="stage-view">
           <ScreenView
+            ref="screenView"
             :status="status"
             :serial="serialReady && !serialOpen"
             :engaged="engaged"
             :engage-mode="engageMode"
             :fit="fit"
             :video-blocked="videoBlocked"
+            :local-frames-blocked="localFramesBlocked"
             :paused="paused || updateHoldsStream"
             :text-layer="selectingText || textView ? screenText : null"
             :text-view="textView"
@@ -3086,9 +3152,12 @@ const LED_BITS: Array<[number, string]> = [
             </button>
           </div>
 
+          <!-- No button in "Click anywhere": whoever picked it clicks the picture,
+               and a watch-only screen stays clean. -->
           <button
             v-if="
-              !engaged && (!paused || textView) && !touchMode && !heldByOther && !selectingText && !padOverlay
+              !engaged && (!paused || textView) && !touchMode && !heldByOther && !selectingText && !padOverlay &&
+              engageMode !== 'anywhere'
             "
             type="button"
             :class="['screen-engage', { 'screen-engage-nudge': engageNudge }]"
@@ -3228,6 +3297,7 @@ const LED_BITS: Array<[number, string]> = [
               v-else-if="panel === 'automation'"
               :values="values"
               :attached="input.target.value.attached"
+              :local-frames-blocked="localFramesBlocked"
               @values="values = $event"
             />
             <CaptureList
@@ -3296,7 +3366,7 @@ const LED_BITS: Array<[number, string]> = [
             :aria-label="c.title"
             @click="connDetail = connDetail === c.id ? null : c.id"
           >
-            <Icon :name="c.id === 'mem' ? 'warning' : c.id" :size="16" />
+            <Icon :name="c.id === 'mem' ? 'warning' : c.id === 'usb-video' ? 'screen' : c.id" :size="16" />
           </button>
 
           <!-- Tap detail popover: touch has no hover, so show the pill's
@@ -3636,15 +3706,15 @@ const LED_BITS: Array<[number, string]> = [
           :title="t('Screenshot, clip, recording')"
         >
           <button
-            v-if="captureItems.shot && status"
+            v-if="captureItems.shot"
             type="button"
             class="am-item"
             role="menuitem"
-            :title="status.screenshotBlocked ? t(status.screenshotBlocked) : t('Save a screenshot to the microSD card (SCREENSHOTS)')"
-            :disabled="!!status.screenshotBlocked || shotBusy"
+            :title="screenshotBlocked || screenshotTitle"
+            :disabled="!!screenshotBlocked || shotBusy"
             @click="screenshot"
           >
-            <Icon name="camera" :size="15" /> {{ t("Screenshot") }}
+            <Icon name="camera" :size="15" /> {{ screenshotLabel }}
           </button>
           <button
             v-if="captureItems.clip && clipState"
@@ -3685,7 +3755,7 @@ const LED_BITS: Array<[number, string]> = [
           :label="t('Screen text')"
           :on="selectingText"
           :disabled="!textModeLikely"
-          :title="textModeLikely ? t('Select or copy the text on the screen') : t('The target is not showing a text screen')"
+          :title="localFramesBlocked || (textModeLikely ? t('Select or copy the text on the screen') : t('The target is not showing a text screen'))"
         >
           <button
             v-if="uiShown('select')"
@@ -3700,16 +3770,15 @@ const LED_BITS: Array<[number, string]> = [
             <Icon name="copy" :size="15" /> {{ t("Copy the screen as text") }}
           </button>
         </ActionMenu>
-        <!-- Absent on firmware with no recorder. -->
         <button
-          v-if="status && status.screenshotBlocked !== undefined && !signedInToWatch"
+          v-if="captureItems.shot"
           type="button"
           class="btn btn-sm btn-icon menu-only"
           data-ui="screenshot"
-          :data-label="t('Screenshot')"
-          :aria-label="t('Save a screenshot to the microSD card')"
-          :title="status.screenshotBlocked ? t(status.screenshotBlocked) : t('Save a screenshot to the microSD card (SCREENSHOTS)')"
-          :disabled="!!status.screenshotBlocked || shotBusy"
+          :data-label="screenshotLabel"
+          :aria-label="usbCaptureActive ? screenshotLabel : t('Save a screenshot to the microSD card')"
+          :title="screenshotBlocked || screenshotTitle"
+          :disabled="!!screenshotBlocked || shotBusy"
           @click="screenshot"
         >
           <Icon name="camera" :size="15" />
@@ -3756,9 +3825,9 @@ const LED_BITS: Array<[number, string]> = [
           :class="{ 'btn-on': selectingText, asking: askingSelect }"
           :disabled="!textModeLikely"
           :title="
-            textModeLikely
+            localFramesBlocked || (textModeLikely
               ? t('Select text on the screen with the mouse, as on a page')
-              : t('The target is not showing a text screen')
+              : t('The target is not showing a text screen'))
           "
           data-ui="select"
           :data-label="t('Select text')"
@@ -3773,9 +3842,9 @@ const LED_BITS: Array<[number, string]> = [
           class="btn btn-sm btn-icon menu-only"
           :disabled="!textModeLikely"
           :title="
-            textModeLikely
+            localFramesBlocked || (textModeLikely
               ? t('Copy everything on the screen as text')
-              : t('The target is not showing a text screen')
+              : t('The target is not showing a text screen'))
           "
           data-ui="copy"
           :data-label="t('Copy as text')"
@@ -3919,6 +3988,8 @@ const LED_BITS: Array<[number, string]> = [
         :find-screen="findThisScreen"
         :screen-w="status?.width ?? 0"
         :screen-h="status?.height ?? 0"
+        :usb-video="viewOnly ? null : input.usbVideo.value"
+        :usb-video-control="caps.usb_video?.available && !viewOnly && input.connection.value === 'open' ? input.control : undefined"
         :start-section="settingsSection"
         :start-group="settingsGroup"
         :start-setting="settingsKey"

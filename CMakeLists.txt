@@ -2,11 +2,9 @@
 # CMakeLists in this exact order for cmake to work correctly
 cmake_minimum_required(VERSION 3.22)
 
-# Native Tailscale (microlink) lives in a submodule; its component and the nested
-# wireguard_lwip it bundles are discovered here. Only kvm_net REQUIRES it, so it
-# is compiled in but stays dormant unless the ts_* settings turn it on.
-# Both are named by their real paths: microlink/components/wireguard_lwip is a
-# symlink, and a copy fetched without git (a release archive, #63) may not keep it.
+# Native Tailscale (microlink) and its bundled wireguard_lwip are vendored here.
+# Only kvm_net REQUIRES them, so they stay dormant unless ts_* settings turn on.
+# Use the vendored component paths directly to avoid duplicate discovery.
 set(EXTRA_COMPONENT_DIRS
     third_party/microlink/components/microlink
     third_party/microlink/components/microlink/components)

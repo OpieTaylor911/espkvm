@@ -82,6 +82,7 @@ Useful for what it does today, and honest about the rest.
 | A command palette (Ctrl+K), your own buttons on the bar | new; the palette also finds every setting by name |
 | Notifications to Telegram, ntfy, a webhook or the browser, with a screenshot | works |
 | Power, reset and Wake-on-LAN, the power and disk lights | works; power needs an optocoupler or a relay |
+| Redfish for server tools such as redfishtool and OpenStack Ironic: power and booting an image at a URL | new, off by default |
 | A KVM switch in front of several machines, picked from the console | new; one GPIO to the switch's button, or a TESmart switch over the network |
 | HDMI-CEC remote | works; on TC358743 boards |
 | A gamepad for a console | works on a Switch |
@@ -98,6 +99,7 @@ Useful for what it does today, and honest about the rest.
 | Home Assistant over MQTT | works; off by default |
 | Updates over the network, with rollback and a trial for remote devices | works |
 | A small status display, a battery-backed clock | works; optional |
+| The target's screen over USB instead of HDMI, from OS Services running on it | new; built in on the wired JetKVM Mini |
 | HDMI audio, in the console and in recordings | new; on TC358743 boards, three wires to the P4 |
 | Sound over USB: the device as a USB speaker for the target | new; for boards without HDMI audio, such as the JetKVM Mini |
 
@@ -201,13 +203,12 @@ the capture board and the log from Diagnostics.
 
 ## Building from source
 
-The web console lives in a submodule ([espkvm/console](https://github.com/espkvm/console)),
-so clone with `--recursive` (or run `git submodule update --init` in an existing
-clone). Without git, take `espkvm-<version>-source.tar.gz` from a release (from
-0.56.3 on): GitHub's own "Source code" archives leave the submodules out.
+The web console and native Tailscale client are included in this repository.
+Clone normally; no submodule initialization is needed. Without git, take
+`espkvm-<version>-source.tar.gz` from a release.
 
 ```sh
-git clone --recursive https://github.com/espkvm/espkvm
+git clone https://github.com/espkvm/espkvm
 tools/install-idf.sh                          # ESP-IDF 6.1, once
 . tools/env.sh
 cd web && npm ci && npm run build && cd ..    # the console is embedded in the firmware
@@ -299,8 +300,8 @@ components/
   kvm_board/      pin map
   esp_tinyusb/    vendored, patched for the mass-storage path
 third_party/
-  microlink/      submodule: the native Tailscale client
-web/              the console (Vue 3 + TypeScript + Vite), a submodule
+  microlink/      vendored native Tailscale client and WireGuard stack
+web/              the console (Vue 3 + TypeScript + Vite)
 boards/           per-board build overlays - Function EV, NANO, Guition, PoE,
                   and the rev 3.x twins
 tools/            toolchain setup, EDID generation, hardware probes

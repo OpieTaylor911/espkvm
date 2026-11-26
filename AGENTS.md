@@ -28,10 +28,8 @@ idf.py menuconfig                 # settings live under the "ESP-KVM" menu
 
 ## Web console
 
-The console is Vue 3 + Vite and lives in a **git submodule** at `web/`
-([espkvm/console](https://github.com/espkvm/console)). Clone with `--recursive`
-(or `git submodule update --init`), or `web/` is empty. It builds to a single
-gzipped file that the firmware embeds. **After changing anything under `web/`,
+The console is Vue 3 + Vite and lives in the tracked `web/` directory. It builds
+to a single gzipped file that the firmware embeds. **After changing anything under `web/`,
 rebuild it and then rebuild the firmware** so the new bundle is embedded:
 
 ```sh
@@ -41,10 +39,6 @@ npm run build        # writes ../components/kvm_web/assets/index.html.gz
 npm run dev          # local dev against a real device
 npm run dev:mock     # local dev with a mock backend (no device)
 ```
-
-Because `web/` is a submodule, a console change is two commits: commit and push
-in the `console` repo, then in this repo `git add web` (bump the pinned commit)
-and commit. The pin is what the firmware builds against.
 
 ## Layout
 
@@ -62,10 +56,9 @@ components/
   kvm_vnc/        optional authenticated RFB server with Tight/JPEG screen updates
   kvm_board/      pin map (thin: names the Kconfig CONFIG_ values)
   esp_tinyusb/    VENDORED fork of esp_tinyusb (see gotchas)
-third_party/microlink/  git submodule (espkvm/microlink, branch idf6): native
-                  Tailscale client; bundles the wireguard_lwip stack that BOTH
-                  kvm_ts and kvm_wg use (see gotchas)
-web/              Vue 3 console (git submodule: espkvm/console)
+third_party/microlink/  vendored native Tailscale client; bundles the
+                  wireguard_lwip stack that BOTH kvm_ts and kvm_wg use
+web/              Vue 3 console
 main/             app_main and start-up order
 docs/             HARDWARE-NOTES.md (measured facts), PORTING.md
 ```
@@ -108,7 +101,7 @@ docs/             HARDWARE-NOTES.md (measured facts), PORTING.md
   dependency, and do not expect its MSC storage APIs to exist.
 - **One WireGuard stack for both VPNs.** esp_wireguard is gone; both the classic
   WireGuard client (`kvm_net/kvm_wg.c`) and native Tailscale (`kvm_net/kvm_ts.c`)
-  run on the `wireguard_lwip` stack bundled in the microlink submodule - two
+  run on the vendored `wireguard_lwip` stack bundled with microlink - two
   separate WireGuard-lwIP stacks would clash on ~61 shared symbols and fail to
   link. kvm_wg uses its classic mode (own UDP socket, direct output to the peer);
   kvm_ts uses microlink's magicsock mode (DERP/DISCO). Consequences to keep in
@@ -122,9 +115,9 @@ docs/             HARDWARE-NOTES.md (measured facts), PORTING.md
   lock (`ml_lwip_lock.h`; kvm_wg wraps its calls in `LOCK_TCPIP_CORE`). Both
   tunnels are brought up on their own worker tasks, never under a mutex held
   across the blocking connect.
-- **microlink is a submodule fork on branch `idf6`** (`third_party/microlink`,
-  discovered via `EXTRA_COMPONENT_DIRS` in the top CMakeLists). Edits to microlink
-  go THERE, not `~/projects/microlink`. It was ported to IDF 6 / mbedTLS 4 (RNG is
+- **microlink is vendored at `third_party/microlink`** and discovered via
+  `EXTRA_COMPONENT_DIRS`. Edit this copy in the ESP-KVM repository. It was ported
+  to IDF 6 / mbedTLS 4 (RNG is
   PSA; chachapoly and ssl_conf_rng are gone; `nonstring` for GCC 15) and needs
   `CONFIG_MBEDTLS_{CHACHA20,POLY1305,CHACHAPOLY}_C=y` (no WiFi supplicant on the P4
   to pull them in). A P4 rev <3.0 needs `CONFIG_ESP32P4_SELECTS_REV_LESS_V3=y` +

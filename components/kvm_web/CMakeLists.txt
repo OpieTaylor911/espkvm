@@ -27,6 +27,7 @@ idf_component_register(
         "regions_api.c"
         "serial_api.c"
         "tools_api.c"
+        "redfish_api.c"
         "netlog_api.c"
         "audio_api.c"
         "url_fetch.c"
@@ -54,6 +55,7 @@ idf_component_register(
         video_pipeline
         kvm_screentext
         kvm_hid
+        kvm_usb_video
         kvm_config
         kvm_regions
         kvm_storage

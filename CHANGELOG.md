@@ -4,6 +4,14 @@ All notable changes to ESP-KVM are recorded here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [0.92.0] - 2026-11-25
+
+### Added
+
+- Redfish, the server-management API of iDRAC and iLO. Server tools can power the target on and off and reset it through the ATX wiring, or only wake it without the wiring, and boot it from an image at a URL. I checked it with redfishtool and with sushy, the client OpenStack Ironic uses. Off by default: Settings, Security, Redfish. It has a password of its own, which opens power and virtual media only. The calls are in [docs/API.md](docs/API.md#redfish).
+- The target can send its screen over USB instead of HDMI, from JetKVM's open-source [OS Services](https://github.com/jetkvm/os-services) running on it. It is built in on the wired JetKVM Mini, and other boards can turn it on at build time. Switch it on in Settings, Video, USB screen sharing. The target's USB reconnects once to add the video interface, and the console shows that picture until sharing stops, then goes back to HDMI. Sharing is off after every restart and takes no RAM while off. Screen text, screen areas, MJPEG and screenshots do not work while it runs. From [@rvben](https://github.com/rvben) ([#103](https://github.com/espkvm/espkvm/pull/103)).
+- A third way to start controlling the target: Settings, Input, Pointer, "Start controlling on", "Click anywhere". Any click on the picture takes control, and there is no button over the picture, so a screen you only watch stays clean. The first click only moves the pointer there and clicks nothing on the target.
+
 ## [0.91.5] - 2026-11-24
 
 ### Changed

@@ -30,10 +30,11 @@ const props = defineProps<{
   /** The serial console is on: with no picture, it may be the way in. */
   serial?: boolean;
   engaged: boolean;
-  engageMode: "click" | "hover";
+  engageMode: "click" | "hover" | "anywhere";
   fit: "fit" | "stretch" | "actual";
   /** Why there is no video at all (no capture board, pipeline did not start). */
   videoBlocked?: string | null;
+  localFramesBlocked?: string | null;
   /** Paused: nothing is read, so the device stops encoding entirely. */
   paused: boolean;
   /** Shown instead of the usual pause text when something other than the
@@ -1450,6 +1451,11 @@ const showOverlay = computed(
     !loaded.value),
 );
 
+const screenshotCanvas = computed(() =>
+  useWebsocket.value && !showOverlay.value && !props.textView ? canvas.value : null,
+);
+defineExpose({ screenshotCanvas });
+
 /* One class per sizing mode: shrink-only, fill the stage, or one pixel each. */
 const fitClass = computed(() =>
   props.fit === "fit" ? "screen-fit" : props.fit === "stretch" ? "screen-stretch" : "screen-actual",
@@ -1590,7 +1596,7 @@ const fitClass = computed(() =>
           {{ t("Set it to 30 Hz or a smaller mode, or pick the 1080p30 or 720p EDID profile in Settings > Video.") }}
         </p>
         <p v-else-if="codecError" class="muted">
-          {{ t(codecError) }}. {{ t("Picking MJPEG in the video readout gives a picture this page can always show.") }}
+          {{ t(codecError) }}. {{ localFramesBlocked || t("Picking MJPEG in the video readout gives a picture this page can always show.") }}
         </p>
         <p v-else-if="failed" class="muted">{{ t("Reconnecting...") }}</p>
       </div>
