@@ -36,7 +36,7 @@ export const SCHEDULE_ACTIONS: { value: ScheduleAction; label: string }[] = [
   { value: "clip", label: tm("Save a dashcam clip") },
   { value: "screenshot", label: tm("Screenshot to the card") },
   { value: "machine", label: tm("KVM switch: change machine") },
-  { value: "restart", label: tm("Restart ESP-KVM") },
+  { value: "restart", label: tm("Restart K7BATKVM-Secure") },
 ];
 
 const FIELDS = [

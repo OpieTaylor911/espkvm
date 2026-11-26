@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and ESP-KVM contributors
+ * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and K7BATKVM-Secure contributors
  * SPDX-License-Identifier: Apache-2.0
  *
  * One low-priority task does two things: it watches for events worth a
@@ -794,7 +794,7 @@ esp_err_t kvm_notify_send_test(const char *route_key)
         }
         strlcpy(ev.only, route_key, sizeof(ev.only));
     }
-    strlcpy(ev.title, "ESP-KVM test", sizeof(ev.title));
+    strlcpy(ev.title, "K7BATKVM-Secure test", sizeof(ev.title));
     strlcpy(ev.body, "If you can read this, notifications work.", sizeof(ev.body));
     return notify_post(&ev) ? ESP_OK : ESP_ERR_NO_MEM;
 }

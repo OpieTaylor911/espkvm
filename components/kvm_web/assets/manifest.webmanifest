@@ -1,6 +1,6 @@
 {
-  "name": "ESP-KVM",
-  "short_name": "ESP-KVM",
+  "name": "K7BATKVM-Secure",
+  "short_name": "K7BATKVM",
   "description": "Remote KVM console for the target machine.",
   "start_url": "/",
   "scope": "/",

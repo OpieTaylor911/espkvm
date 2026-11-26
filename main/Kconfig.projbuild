@@ -1,4 +1,4 @@
-menu "ESP-KVM"
+menu "K7BATKVM-Secure"
 
     orsource "$IDF_PATH/examples/common_components/env_caps/$IDF_TARGET/Kconfig.env_caps"
 
@@ -605,7 +605,7 @@ menu "ESP-KVM"
 
         config KVM_MDNS_HOSTNAME
             string "mDNS hostname (device is <name>.local)"
-            default "espkvm"
+            default "k7batkvm-secure"
             depends on KVM_ETH_ENABLE || KVM_WIFI
             help
                 DNS label only: letters, digits, hyphen. Advertised over mDNS and

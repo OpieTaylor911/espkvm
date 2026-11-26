@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and ESP-KVM contributors
+ * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and K7BATKVM-Secure contributors
  * SPDX-License-Identifier: Apache-2.0
  *
  * A menu on the status screen, worked with the buttons on the box. A button
@@ -98,7 +98,7 @@ static void build(void)
         add("Hotspot on/off", "hotspot", true);
         add("Next network", "netnext", true);
     }
-    add("Restart ESP-KVM", "restart", true);
+    add("Restart K7BATKVM-Secure", "restart", true);
     add("Back", "", false);
 }
 

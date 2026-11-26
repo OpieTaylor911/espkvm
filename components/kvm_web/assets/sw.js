@@ -10,7 +10,7 @@
 /* v2: the copy is refreshed on every load (v1 kept the one from install day,
  * which could be months older than the firmware). Renaming it also makes the
  * browser reinstall this worker and drop the old copy. */
-const CACHE = "espkvm-shell-v2";
+const CACHE = "k7batkvm-secure-shell-v1";
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
@@ -71,7 +71,7 @@ self.addEventListener("push", (e) => {
   } catch {
     m = { body: e.data ? e.data.text() : "" };
   }
-  const title = m.device ? `${m.device}: ${m.title || "ESP-KVM"}` : m.title || "ESP-KVM";
+  const title = m.device ? `${m.device}: ${m.title || "K7BATKVM-Secure"}` : m.title || "K7BATKVM-Secure";
   e.waitUntil(
     self.registration.showNotification(title, {
       body: m.body || "",

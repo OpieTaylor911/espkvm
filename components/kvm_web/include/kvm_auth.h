@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and ESP-KVM contributors
+ * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and K7BATKVM-Secure contributors
  * SPDX-License-Identifier: Apache-2.0
  *
  * Who is allowed to drive the target machine.
@@ -78,7 +78,14 @@ bool kvm_auth_required(void);
  * has to carry either this or a JSON content type, neither of which a plain
  * cross-site form can produce.
  */
-#define KVM_CONSOLE_HEADER "X-ESP-KVM"
+#define KVM_CONSOLE_HEADER "X-K7BATKVM-Secure"
+
+/*
+ * The name this header had before the fork was renamed. Older consoles and
+ * scripts still send it, so it is accepted as well; it can go when nothing
+ * old is left in the field.
+ */
+#define KVM_CONSOLE_HEADER_LEGACY "X-ESP-KVM"
 
 /**
  * Whether the request's Origin, if it sent one, is this device.

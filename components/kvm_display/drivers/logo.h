@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and ESP-KVM contributors
+ * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and K7BATKVM-Secure contributors
  * SPDX-License-Identifier: Apache-2.0
  *
  * Compact monochrome K7BAT KVM wordmark for the on-device display. The selected

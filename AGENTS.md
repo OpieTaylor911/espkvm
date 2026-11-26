@@ -145,5 +145,5 @@ docs/             HARDWARE-NOTES.md (measured facts), PORTING.md
 
 - `idf.py build` clean, no new warnings; boot log has no `E (` from init.
 - Test on real hardware where it matters (video, HID, TLS, virtual media). The
-  device is attached to this machine; `curl -k https://espkvm.local/` reaches it.
+  device is attached to this machine; `curl -k https://k7batkvm-secure.local/` reaches it.
 - For the console, `npm run typecheck` and a look in a browser.

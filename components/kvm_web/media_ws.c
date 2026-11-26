@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and ESP-KVM contributors
+ * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and K7BATKVM-Secure contributors
  * SPDX-License-Identifier: Apache-2.0
  *
  * Virtual media from a console tab (kvm_browser_media.h).

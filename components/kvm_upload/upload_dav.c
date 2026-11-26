@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and ESP-KVM contributors
+ * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and K7BATKVM-Secure contributors
  * SPDX-License-Identifier: Apache-2.0
  *
  * WebDAV: Nextcloud, ownCloud, a Synology or QNAP share, Apache or nginx with
@@ -67,7 +67,7 @@ static bool device_url(char *out, size_t cap)
         return false;
     }
     out[n++] = '/';
-    n += enc_segment(out + n, cap - n, host[0] ? host : "espkvm");
+    n += enc_segment(out + n, cap - n, host[0] ? host : "k7batkvm-secure");
     return n + 1 < cap;
 }
 

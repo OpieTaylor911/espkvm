@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and ESP-KVM contributors
+ * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and K7BATKVM-Secure contributors
  * SPDX-License-Identifier: Apache-2.0
  */
 #include "http_server.h"
@@ -398,7 +398,7 @@ static esp_err_t captive_landing(httpd_req_t *req)
         body, sizeof(body),
         "<!doctype html><meta charset=utf-8>"
         "<meta name=viewport content=\"width=device-width,initial-scale=1\">"
-        "<title>ESP-KVM</title>"
+        "<title>K7BATKVM-Secure</title>"
         "<style>body{margin:0;min-height:100vh;display:flex;align-items:center;"
         "justify-content:center;background:#0b1020;color:#e8ecf5;"
         "font:16px/1.5 system-ui,sans-serif}.c{text-align:center;padding:24px}"
@@ -408,7 +408,7 @@ static esp_err_t captive_landing(httpd_req_t *req)
         "a.s{display:block;margin-top:14px;color:#6b7699;font-size:13px}"
         "p.n{margin-top:18px;font-size:13px;max-width:22em}</style>"
         "<div class=c>"
-        "<h1>ESP-KVM</h1><p>Setup hotspot active.</p>"
+        "<h1>K7BATKVM-Secure</h1><p>Setup hotspot active.</p>"
         "<a class=b href=\"%s\">Open console &rarr;</a>"
         "<p class=n>This sheet is not a browser and handles the console poorly. "
         "For anything more than a look, open <b>http://192.168.4.1/</b> in your "

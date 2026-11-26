@@ -324,7 +324,7 @@ export const TOUR_FEATURES: TourFeature[] = [
   {
     icon: "eye-off",
     title: tm("Seen by the target"),
-    line: tm("The name the target sees for the USB devices and the monitor: ESP-KVM, a plain one, or your own."),
+    line: tm("The name the target sees for the USB devices and the monitor: K7BATKVM-Secure, a plain one, or your own."),
     since: "0.84.0",
     actions: [{ label: tm("System"), section: "system", group: "Seen by the target" }],
   },

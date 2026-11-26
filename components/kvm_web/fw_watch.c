@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and ESP-KVM contributors
+ * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and K7BATKVM-Secure contributors
  * SPDX-License-Identifier: Apache-2.0
  *
  * "New firmware" in the notification table: once a day, the device reads the
@@ -83,7 +83,7 @@ static void check_task(void *arg)
     if (fw_version_cmp(latest, running, &cmp) && cmp > 0 && strcmp(latest, told) != 0) {
         char body[320];
         int o = snprintf(body, sizeof(body),
-                         "ESP-KVM %s is out. This device runs %s. Open the console to install it.",
+                         "K7BATKVM-Secure %s is out. This device runs %s. Open the console to install it.",
                          latest, running);
         /* The project's own builds have release notes; a fork's manifest may not. */
         if (strncmp(kvm_setting_str("upd_url"), "https://fw.espkvm.io/", 21) == 0 && o > 0 &&

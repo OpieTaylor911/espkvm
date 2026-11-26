@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and ESP-KVM contributors
+ * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and K7BATKVM-Secure contributors
  * SPDX-License-Identifier: Apache-2.0
  *
  * HDMI-CEC: the protocol on top of the bridge's three CEC operations.
@@ -273,7 +273,10 @@ static void handle(const kvm_bridge_cec_frame_t *f)
         break;
     }
     case OP_GIVE_OSD_NAME: {
-        static const char name[] = "ESP-KVM";
+        /* CEC caps the OSD name at 14 characters, and the frame's data is 16
+           bytes with two used by the header, so the full product name does not
+           fit; this is the short form a TV shows. */
+        static const char name[] = "K7BATKVM";
         kvm_bridge_cec_frame_t r = {.len = 2 + sizeof(name) - 1, .data = {(uint8_t)(s_own << 4 | from), OP_SET_OSD_NAME}};
         memcpy(&r.data[2], name, sizeof(name) - 1);
         (void)tx_now(&r);

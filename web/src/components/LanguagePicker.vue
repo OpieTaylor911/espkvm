@@ -186,7 +186,7 @@ async function giveToDevice(english: boolean) {
       </button>
     </p>
     <p v-if="listFailed" class="setting-note">
-      {{ t("The list of languages is on fw.espkvm.io, which this browser cannot reach. A language file from the ESP-KVM repository can be loaded instead.") }}
+      {{ t("The list of languages is on fw.espkvm.io, which this browser cannot reach. A language file from the K7BATKVM-Secure repository can be loaded instead.") }}
     </p>
   </div>
 

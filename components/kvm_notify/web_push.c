@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and ESP-KVM contributors
+ * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and K7BATKVM-Secure contributors
  * SPDX-License-Identifier: Apache-2.0
  *
  * Web Push from the device. A browser subscribes in the console and gives us
@@ -742,7 +742,7 @@ bool kvm_push_send(const char *title, const char *body, time_t at, uint32_t *mas
     cJSON_AddStringToObject(o, "title", title ? title : "");
     cJSON_AddStringToObject(o, "body", body ? body : "");
     const char *host = kvm_setting_str("net_hostname");
-    cJSON_AddStringToObject(o, "device", host[0] ? host : "espkvm");
+    cJSON_AddStringToObject(o, "device", host[0] ? host : "k7batkvm-secure");
     if (at > CLOCK_VALID) {
         cJSON_AddNumberToObject(o, "at", (double)at);
     }

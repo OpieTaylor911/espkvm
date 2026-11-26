@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and ESP-KVM contributors
+ * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and K7BATKVM-Secure contributors
  * SPDX-License-Identifier: Apache-2.0
  *
  * The single source of truth for every user-visible setting. Adding a row here
@@ -1279,7 +1279,7 @@ static const kvm_setting_t s_settings[] = {
         .key = "aud_usb", .section = "audio", .group = "Sound over USB", .type = KVM_VT_BOOL,
         .title = "Sound over USB",
         .help = "For a board that cannot take the sound from HDMI. The target gets a USB "
-                "speaker, \"ESP-KVM Speaker\"; pick it as the sound output there, and what "
+                "speaker, \"K7BATKVM-Secure Speaker\"; pick it as the sound output there, and what "
                 "it plays comes to the console and the recordings. The target's own "
                 "speakers go quiet while it is picked, and a BIOS plays nothing to it. When "
                 "on, it is used instead of HDMI audio. Takes effect after a restart.",
@@ -1312,10 +1312,10 @@ static const kvm_setting_t s_settings[] = {
     },
     {
         .key = "net_mdns_ident", .section = "network", .group = "Address", .type = KVM_VT_BOOL,
-        .title = "Say on the network that this is an ESP-KVM",
+        .title = "Say on the network that this is a K7BATKVM-Secure",
         .help = "Adds the product and the board to the mDNS announcement, and an "
                 "_espkvm._tcp service, so a discovery tool or a script can find every "
-                "ESP-KVM on the network. Off, only the hostname is announced. The "
+                "K7BATKVM-Secure on the network. Off, only the hostname is announced. The "
                 "firmware version is never announced.",
         .def = 0, .requires_cap = -1, .flags = KVM_SF_REBOOT,
     },
@@ -1449,7 +1449,7 @@ static const kvm_setting_t s_settings[] = {
                 "hotspot below). At least 8 characters. Left blank, the device "
                 "makes one up the first time the hotspot comes up and prints it "
                 "in the log and on the display; for a hotspot with no password at "
-                "all, use the setting above. The network name is ESP-KVM-xxxx "
+                "all, use the setting above. The network name is K7BATKVM-Secure-xxxx "
                 "(the device's MAC). Stored write-only.",
         .def_str = "", .max_len = 63, .requires_cap = KVM_CAP_WIFI,
         .flags = KVM_SF_SECRET | KVM_SF_REBOOT,
@@ -1463,7 +1463,7 @@ static const kvm_setting_t s_settings[] = {
         .title = "If WiFi can't connect",
         .help = "\"Keep trying\": keep retrying the network - it reconnects on its own "
                 "when the network comes back (best for a device you cannot reach "
-                "physically). \"Also start a hotspot\": ALSO run a rescue hotspot (ESP-KVM-xxxx) the "
+                "physically). \"Also start a hotspot\": ALSO run a rescue hotspot (K7BATKVM-Secure-xxxx) the "
                 "whole time WiFi is trying, so you can always reach the device "
                 "on-site to fix its settings - set a Hotspot password first. Only "
                 "applies in WiFi (station) mode.",
@@ -1477,7 +1477,7 @@ static const kvm_setting_t s_settings[] = {
         .key = "setup_ap", .section = "network", .group = "WiFi", .type = KVM_VT_BOOL,
         .title = "Setup hotspot on an unclaimed device",
         .help = "While no password has been set and no network cable is plugged "
-                "in, put out an open hotspot (ESP-KVM-xxxx) so the device can be "
+                "in, put out an open hotspot (K7BATKVM-Secure-xxxx) so the device can be "
                 "reached and given one. It stops happening the moment a password "
                 "exists. Until then a visitor can only set that password - video, "
                 "keyboard and every other endpoint stay shut.",
@@ -1751,8 +1751,8 @@ static const kvm_setting_t s_settings[] = {
     {
         .key = "mqtt_base", .section = "mqtt", .group = "What it publishes", .type = KVM_VT_STR,
         .title = "Base topic",
-        .help = "Topic prefix; the device id is appended, e.g. espkvm/a1b2c3.",
-        .def_str = "espkvm", .max_len = 31, .requires_cap = -1,
+        .help = "Topic prefix; the device id is appended, e.g. k7batkvm-secure/a1b2c3.",
+        .def_str = "k7batkvm-secure", .max_len = 31, .requires_cap = -1,
         .visible_key = "mqtt_enable", .visible_val = 1,
     },
     {

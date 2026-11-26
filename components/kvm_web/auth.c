@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and ESP-KVM contributors
+ * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and K7BATKVM-Secure contributors
  * SPDX-License-Identifier: Apache-2.0
  */
 #include "kvm_auth.h"
@@ -1051,6 +1051,9 @@ static write_verdict_t write_verdict(httpd_req_t *req)
     if (httpd_req_get_hdr_value_str(req, KVM_CONSOLE_HEADER, v, sizeof(v)) == ESP_OK) {
         return WRITE_MEANT;
     }
+    if (httpd_req_get_hdr_value_str(req, KVM_CONSOLE_HEADER_LEGACY, v, sizeof(v)) == ESP_OK) {
+        return WRITE_MEANT;
+    }
     if (httpd_req_get_hdr_value_str(req, "Content-Type", v, sizeof(v)) == ESP_OK &&
         strncasecmp(v, "application/json", strlen("application/json")) == 0) {
         return WRITE_MEANT;
@@ -2027,8 +2030,8 @@ static esp_err_t auth_2fa_begin_post(httpd_req_t *req)
     memset(secret, 0, sizeof(secret));
     const char *host = kvm_setting_str("net_hostname");
     char uri[200];
-    snprintf(uri, sizeof(uri), "otpauth://totp/ESP-KVM:%s%%40%s?secret=%s&issuer=ESP-KVM&digits=%d&period=%d",
-             kvm_setting_str("sec_user"), host[0] ? host : "espkvm", b32, TOTP_DIGITS, TOTP_PERIOD);
+    snprintf(uri, sizeof(uri), "otpauth://totp/K7BATKVM-Secure:%s%%40%s?secret=%s&issuer=K7BATKVM-Secure&digits=%d&period=%d",
+             kvm_setting_str("sec_user"), host[0] ? host : "k7batkvm-secure", b32, TOTP_DIGITS, TOTP_PERIOD);
 
     const size_t qr_cap = 4096;
     const size_t cap = qr_cap + 512;

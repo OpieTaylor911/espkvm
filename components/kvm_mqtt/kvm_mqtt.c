@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and ESP-KVM contributors
+ * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and K7BATKVM-Secure contributors
  * SPDX-License-Identifier: Apache-2.0
  *
  * See kvm_mqtt.h. The shape:
@@ -763,7 +763,7 @@ static void publish_discovery(void)
     } else {
         disco_clear("button", "btn_machine");
     }
-    disco_button("btn_restart", "Restart ESP-KVM", "restart", "mdi:restart", "diagnostic");
+    disco_button("btn_restart", "Restart K7BATKVM-Secure", "restart", "mdi:restart", "diagnostic");
     publish_area_discovery();
 
     /* The jiggler, as a switch and the interval beside it: the point of having
@@ -835,7 +835,7 @@ static void publish_discovery(void)
                          "{\"~\":\"%s\",\"name\":\"Firmware\",\"stat_t\":\"~/update\","
                          "\"cmd_t\":\"~/cmd/install\",\"pl_inst\":\"install\","
                          "\"avty_t\":\"~/availability\","
-                         "\"dev_cla\":\"firmware\",\"ent_cat\":\"config\",\"tit\":\"ESP-KVM firmware\",\"uniq_id\":\"%s_fw\"",
+                         "\"dev_cla\":\"firmware\",\"ent_cat\":\"config\",\"tit\":\"K7BATKVM-Secure firmware\",\"uniq_id\":\"%s_fw\"",
                          s_base_topic, s_devid);
         o += snprintf(j + o, sizeof(j) - o, ",\"dev\":%s}", s_dev_json);
         char topic[128];
@@ -1254,11 +1254,11 @@ esp_err_t kvm_mqtt_apply(void)
 
     const char *hostname = kvm_setting_str("net_hostname");
     if (!hostname || !hostname[0]) {
-        hostname = "espkvm";
+        hostname = "k7batkvm-secure";
     }
     const esp_app_desc_t *app = esp_app_get_description();
     snprintf(s_dev_json, sizeof(s_dev_json),
-             "{\"ids\":[\"%s\"],\"name\":\"ESP-KVM\",\"mdl\":\"ESP32-P4\",\"mf\":\"ESP-KVM\","
+             "{\"ids\":[\"%s\"],\"name\":\"K7BATKVM-Secure\",\"mdl\":\"ESP32-P4\",\"mf\":\"K7BATKVM-Secure\","
              "\"sw\":\"%s\",\"cu\":\"https://%s.local/\"}",
              s_devid, app ? app->version : "?", hostname);
 

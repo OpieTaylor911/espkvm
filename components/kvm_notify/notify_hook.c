@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and ESP-KVM contributors
+ * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and K7BATKVM-Secure contributors
  * SPDX-License-Identifier: Apache-2.0
  *
  * The webhook channel: a small JSON POST to a URL of the operator's choice,
@@ -28,7 +28,7 @@ static send_res_t webhook(const char *url, const char *title, const char *body,
     notify_json_escape(body, jb, sizeof(jb));
     char jh[64];
     const char *host = kvm_setting_str("net_hostname");
-    notify_json_escape(host[0] ? host : "espkvm", jh, sizeof(jh));
+    notify_json_escape(host[0] ? host : "k7batkvm-secure", jh, sizeof(jh));
 
     /* The body may carry a log tail, so the buffer is sized and heap-held. */
     const size_t cap = NOTIFY_TITLE_MAX * 2 + NOTIFY_BODY_MAX * 2 + 256 + (logtail ? NOTIFY_LOG_TAIL_MAX * 2 : 0);

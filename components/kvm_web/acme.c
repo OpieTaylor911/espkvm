@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and ESP-KVM contributors
+ * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and K7BATKVM-Secure contributors
  * SPDX-License-Identifier: Apache-2.0
  *
  * ACME (RFC 8555) client for one name: the device's Tailscale name, answered
@@ -280,7 +280,7 @@ static esp_err_t http_do(const char *url, esp_http_client_method_t method, const
     if (!c) {
         return ESP_ERR_NO_MEM;
     }
-    esp_http_client_set_header(c, "User-Agent", "ESP-KVM");
+    esp_http_client_set_header(c, "User-Agent", "K7BATKVM-Secure");
     if (accept) {
         esp_http_client_set_header(c, "Accept", accept);
     }

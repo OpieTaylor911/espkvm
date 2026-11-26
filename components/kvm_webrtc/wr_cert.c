@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and ESP-KVM contributors
+ * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and K7BATKVM-Secure contributors
  * SPDX-License-Identifier: Apache-2.0
  *
  * The DTLS certificate: a fresh self-signed ECDSA P-256 one each boot. WebRTC
@@ -56,8 +56,8 @@ int wr_cert_make(wr_cert_t *c)
     mbedtls_x509write_crt_set_md_alg(&w, MBEDTLS_MD_SHA256);
     mbedtls_x509write_crt_set_subject_key(&w, &c->key);
     mbedtls_x509write_crt_set_issuer_key(&w, &c->key);
-    if (mbedtls_x509write_crt_set_subject_name(&w, "CN=ESP-KVM WebRTC") != 0 ||
-        mbedtls_x509write_crt_set_issuer_name(&w, "CN=ESP-KVM WebRTC") != 0 ||
+    if (mbedtls_x509write_crt_set_subject_name(&w, "CN=K7BATKVM-Secure WebRTC") != 0 ||
+        mbedtls_x509write_crt_set_issuer_name(&w, "CN=K7BATKVM-Secure WebRTC") != 0 ||
         mbedtls_x509write_crt_set_serial_raw(&w, serial, sizeof(serial)) != 0 ||
         mbedtls_x509write_crt_set_validity(&w, "20250101000000", "20491231235959") != 0) {
         goto done;

@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and ESP-KVM contributors
+ * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and K7BATKVM-Secure contributors
  * SPDX-License-Identifier: Apache-2.0
  *
  * A small RFB 3.8 server. A viewer that knows Open H.264 gets the browser's
@@ -658,7 +658,7 @@ static bool rfb_handshake(vnc_conn_t *conn, uint32_t generation, int64_t deadlin
     /* The device's name, so a client with several of them tells them apart.
      * RFB counts the bytes; no terminator goes on the wire. */
     const char *host = kvm_setting_str("net_hostname");
-    const char *name = host && host[0] ? host : "ESP-KVM";
+    const char *name = host && host[0] ? host : "K7BATKVM-Secure";
     const size_t name_len = strnlen(name, 63);
     put_be32(init + 20, (uint32_t)name_len);
     if (!send_all(conn, init, sizeof(init), generation) ||

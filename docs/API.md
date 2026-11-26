@@ -11,8 +11,8 @@ in once and send the cookie back:
 
 ```sh
 curl -sk -c jar -H 'Content-Type: application/json' \
-  -d '{"user":"admin","password":"..."}' https://espkvm.local/api/v1/auth/login
-curl -sk -b jar https://espkvm.local/api/v1/system/info
+  -d '{"user":"admin","password":"..."}' https://k7batkvm-secure.local/api/v1/auth/login
+curl -sk -b jar https://k7batkvm-secure.local/api/v1/system/info
 ```
 
 With two-factor sign-in on, a login without `code` (or with a wrong one)
@@ -205,10 +205,10 @@ POST and PATCH need `Content-Type: application/json`. A web server that wants a 
 ```
 curl -k -u admin:REDFISH_PASSWORD -H 'Content-Type: application/json' \
   -d '{"Image":"https://example.com/debian.iso"}' \
-  https://espkvm.local/redfish/v1/Managers/1/VirtualMedia/Cd/Actions/VirtualMedia.InsertMedia
+  https://k7batkvm-secure.local/redfish/v1/Managers/1/VirtualMedia/Cd/Actions/VirtualMedia.InsertMedia
 curl -k -u admin:REDFISH_PASSWORD -H 'Content-Type: application/json' \
   -d '{"ResetType":"ForceRestart"}' \
-  https://espkvm.local/redfish/v1/Systems/1/Actions/ComputerSystem.Reset
+  https://k7batkvm-secure.local/redfish/v1/Systems/1/Actions/ComputerSystem.Reset
 ```
 
 ## WebSockets

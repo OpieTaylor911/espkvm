@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and ESP-KVM contributors
+ * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and K7BATKVM-Secure contributors
  * SPDX-License-Identifier: Apache-2.0
  */
 #include "ts_to_mp4.h"
@@ -629,7 +629,7 @@ static size_t audio_trak(buf_t *o, const samples_t *am, const sound_t *snd, uint
     u32(o, 0);
     put(o, (const uint8_t *)"soun", 4);
     zeros(o, 12);
-    put(o, (const uint8_t *)"ESP-KVM\0", 8);
+    put(o, (const uint8_t *)"K7BATKVM", 8);
     box_end(o, b);
 
     const size_t minf = box(o, "minf");
@@ -865,7 +865,7 @@ bool ts_to_mp4(const mp4_io_t *io, uint32_t width, uint32_t height, const mp4_ch
     u32(&head, 0);
     put(&head, (const uint8_t *)"vide", 4);
     zeros(&head, 12);
-    put(&head, (const uint8_t *)"ESP-KVM\0", 8);
+    put(&head, (const uint8_t *)"K7BATKVM", 8);
     box_end(&head, b);
 
     const size_t minf = box(&head, "minf");

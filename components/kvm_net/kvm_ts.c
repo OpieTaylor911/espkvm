@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and ESP-KVM contributors
+ * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and K7BATKVM-Secure contributors
  * SPDX-License-Identifier: Apache-2.0
  *
  * See kvm_ts.h. microlink is a native Tailscale (ts2021) client: it registers
@@ -247,7 +247,7 @@ static void ts_reconcile(void)
     microlink_config_t cfg = {
         .auth_key = s_auth,
         .device_name = s_name[0] ? s_name : NULL,
-        .app_name = "ESP-KVM",
+        .app_name = "K7BATKVM-Secure",
         .app_version = esp_app_get_description()->version,
         .enable_derp = true,
         /* Direct paths. microlink ignores these two flags and always runs

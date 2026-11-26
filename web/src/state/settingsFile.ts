@@ -82,7 +82,7 @@ export interface FileProfile {
 }
 
 const NOTE =
-  "ESP-KVM settings. No passwords and no private keys are in here - the device never " +
+  "K7BATKVM-Secure settings. No passwords and no private keys are in here - the device never " +
   "serves them - but this does describe a network: hostname and addresses, the MQTT " +
   "broker, and the VPN peer, meaning its endpoint and its public key. Treat it as you " +
   "would a router's config before posting it anywhere.";
@@ -139,7 +139,7 @@ export function readFile(text: string): SettingsFile {
   }
   const f = parsed as Partial<SettingsFile>;
   if (!f || typeof f !== "object" || f.kind !== FILE_KIND) {
-    throw new Error(t("that is not an ESP-KVM settings file"));
+    throw new Error(t("that is not a K7BATKVM-Secure settings file"));
   }
   if (typeof f.version !== "number" || f.version > FILE_VERSION) {
     throw new Error(t("that file was written by a newer console"));

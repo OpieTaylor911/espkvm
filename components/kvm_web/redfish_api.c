@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and ESP-KVM contributors
+ * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and K7BATKVM-Secure contributors
  * SPDX-License-Identifier: Apache-2.0
  *
  * Redfish: the small part of the DMTF server-management API that tools such
@@ -186,7 +186,7 @@ static bool signed_in(httpd_req_t *req, esp_err_t *sent)
     memset(decoded, 0, sizeof(decoded));
     memset(hdr, 0, sizeof(hdr));
     if (!ok) {
-        httpd_resp_set_hdr(req, "WWW-Authenticate", "Basic realm=\"ESP-KVM Redfish\"");
+        httpd_resp_set_hdr(req, "WWW-Authenticate", "Basic realm=\"K7BATKVM-Secure Redfish\"");
         *sent = send_error(req, "401 Unauthorized", "InsufficientPrivilege", "Sign in with the Redfish password");
         return false;
     }
@@ -382,7 +382,7 @@ static esp_err_t eject_media(httpd_req_t *req)
 
 static esp_err_t get_root(httpd_req_t *req)
 {
-    cJSON *o = resource("#ServiceRoot.v1_11_0.ServiceRoot", "RootService", "ESP-KVM", "/redfish/v1");
+    cJSON *o = resource("#ServiceRoot.v1_11_0.ServiceRoot", "RootService", "K7BATKVM-Secure", "/redfish/v1");
     cJSON_AddStringToObject(o, "RedfishVersion", "1.11.0");
     add_link(o, "Systems", "/redfish/v1/Systems");
     add_link(o, "Managers", "/redfish/v1/Managers");
@@ -392,9 +392,9 @@ static esp_err_t get_root(httpd_req_t *req)
 
 static esp_err_t get_manager(httpd_req_t *req)
 {
-    cJSON *o = resource("#Manager.v1_10_0.Manager", "1", "ESP-KVM", MANAGER);
+    cJSON *o = resource("#Manager.v1_10_0.Manager", "1", "K7BATKVM-Secure", MANAGER);
     cJSON_AddStringToObject(o, "ManagerType", "BMC");
-    cJSON_AddStringToObject(o, "Model", "ESP-KVM");
+    cJSON_AddStringToObject(o, "Model", "K7BATKVM-Secure");
     cJSON_AddStringToObject(o, "FirmwareVersion", esp_app_get_description()->version);
     add_status(o, "Enabled");
     add_link(o, "VirtualMedia", MANAGER "/VirtualMedia");

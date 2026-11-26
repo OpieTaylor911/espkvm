@@ -18,7 +18,7 @@
  * tells the two apart. See KVM_CONSOLE_HEADER in the firmware.
  */
 import { t, tm } from "../i18n";
-export const CONSOLE_HEADER = { "X-ESP-KVM": "1" } as const;
+export const CONSOLE_HEADER = { "X-K7BATKVM-Secure": "1" } as const;
 
 export type SettingType = "bool" | "int" | "enum" | "string";
 
@@ -1223,7 +1223,7 @@ export function uploadFirmware(
     const xhr = new XMLHttpRequest();
     xhr.open("POST", trial ? `/api/v1/system/update?trial=${trial}` : "/api/v1/system/update");
     xhr.setRequestHeader("Content-Type", "application/octet-stream");
-    xhr.setRequestHeader("X-ESP-KVM", "1");
+    xhr.setRequestHeader("X-K7BATKVM-Secure", "1");
     xhr.upload.onprogress = (e) => {
       if (e.lengthComputable && onProgress) onProgress(e.loaded / e.total);
     };
@@ -1400,7 +1400,7 @@ export interface InstallStatus {
 export async function installRelease(version: string, trial = 0): Promise<void> {
   const res = await fetch("/api/v1/system/install", {
     method: "POST",
-    headers: { "Content-Type": "application/json", "X-ESP-KVM": "1" },
+    headers: { "Content-Type": "application/json", "X-K7BATKVM-Secure": "1" },
     body: JSON.stringify(trial ? { version, trial } : { version }),
   });
   if (res.status === 401) throw new Unauthorized();
@@ -1673,7 +1673,7 @@ function uploadPart(
     const at = offset ? `&offset=${offset}` : "";
     xhr.open("POST", `/api/v1/storage/upload?name=${encodeURIComponent(name)}${at}`);
     xhr.setRequestHeader("Content-Type", "application/octet-stream");
-    xhr.setRequestHeader("X-ESP-KVM", "1");
+    xhr.setRequestHeader("X-K7BATKVM-Secure", "1");
     trackUpload(xhr, onProgress, offset, total);
     cancelWith(xhr, signal, reject);
     xhr.onload = () => {
@@ -1701,7 +1701,7 @@ export function uploadRescue(
     const xhr = new XMLHttpRequest();
     xhr.open("POST", "/api/v1/storage/rescue");
     xhr.setRequestHeader("Content-Type", "application/octet-stream");
-    xhr.setRequestHeader("X-ESP-KVM", "1");
+    xhr.setRequestHeader("X-K7BATKVM-Secure", "1");
     trackUpload(xhr, onProgress);
     cancelWith(xhr, signal, reject);
     xhr.onload = () => {

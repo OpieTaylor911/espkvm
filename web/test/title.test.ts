@@ -5,9 +5,9 @@ import assert from "node:assert/strict";
 import { pageTitle } from "../src/ui/title.ts";
 
 test("the tab title names the device and says what is wrong", () => {
-  assert.equal(pageTitle({ online: true }), "ESP-KVM");
-  assert.equal(pageTitle({ host: "rack1", online: true, signal: true }), "rack1 - ESP-KVM");
-  assert.equal(pageTitle({ host: "rack1", online: true, signal: false }), "No signal - rack1 - ESP-KVM");
-  assert.equal(pageTitle({ host: "rack1", online: false, signal: false }), "Unreachable - rack1 - ESP-KVM");
-  assert.equal(pageTitle({ host: "rack1", online: true }), "rack1 - ESP-KVM", "signal not known yet");
+  assert.equal(pageTitle({ online: true }), "K7BATKVM-Secure");
+  assert.equal(pageTitle({ host: "rack1", online: true, signal: true }), "rack1 - K7BATKVM-Secure");
+  assert.equal(pageTitle({ host: "rack1", online: true, signal: false }), "No signal - rack1 - K7BATKVM-Secure");
+  assert.equal(pageTitle({ host: "rack1", online: false, signal: false }), "Unreachable - rack1 - K7BATKVM-Secure");
+  assert.equal(pageTitle({ host: "rack1", online: true }), "rack1 - K7BATKVM-Secure", "signal not known yet");
 });

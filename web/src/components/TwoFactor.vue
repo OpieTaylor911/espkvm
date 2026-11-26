@@ -99,7 +99,7 @@ function cancel() {
 
 function downloadCodes() {
   const text =
-    t("ESP-KVM recovery codes - each works once, in place of the app's code.") + "\n\n" +
+    t("K7BATKVM-Secure recovery codes - each works once, in place of the app's code.") + "\n\n" +
     recovery.value.join("\n") +
     "\n";
   const a = document.createElement("a");

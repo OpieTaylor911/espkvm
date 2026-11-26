@@ -76,7 +76,7 @@ A plain `POST` to the URL in the settings, `Content-Type: application/json`:
 {
   "title": "Screen text",
   "message": "The phrase \"Press F1 to continue\" is on the screen.",
-  "device": "espkvm",
+  "device": "k7batkvm-secure",
   "at": 1790857313,
   "log": "the last few kilobytes of the device log"
 }

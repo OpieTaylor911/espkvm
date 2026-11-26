@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and ESP-KVM contributors
+ * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and K7BATKVM-Secure contributors
  * SPDX-License-Identifier: Apache-2.0
  *
  * The device is its own certificate authority. A browser will not accept a
@@ -114,7 +114,7 @@ static void hostname_now(char *out, size_t len)
 {
     const char *h = kvm_setting_str("net_hostname");
     if (!h || !h[0]) {
-        h = "espkvm";
+        h = "k7batkvm-secure";
     }
     snprintf(out, len, "%s", h);
 }

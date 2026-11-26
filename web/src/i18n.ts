@@ -373,7 +373,7 @@ export async function setDeviceLanguage(text: string | null): Promise<void> {
   const res = await fetch(DEVICE_LOCALE_URL, {
     method: text === null ? "DELETE" : "PUT",
     /* CONSOLE_HEADER of state/device.ts, written out: that module uses this one. */
-    headers: { "X-ESP-KVM": "1", "Content-Type": "application/json" },
+    headers: { "X-K7BATKVM-Secure": "1", "Content-Type": "application/json" },
     body: text ?? undefined,
   });
   if (!res.ok) {

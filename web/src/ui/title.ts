@@ -13,7 +13,7 @@ export interface TitleState {
 }
 
 export function pageTitle(s: TitleState): string {
-  const name = s.host ? `${s.host} - ESP-KVM` : "ESP-KVM";
+  const name = s.host ? `${s.host} - K7BATKVM-Secure` : "K7BATKVM-Secure";
   if (!s.online) return `Unreachable - ${name}`;
   if (s.signal === false) return `No signal - ${name}`;
   return name;

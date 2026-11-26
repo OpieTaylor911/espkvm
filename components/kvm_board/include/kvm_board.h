@@ -1,8 +1,8 @@
 /*
- * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and ESP-KVM contributors
+ * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and K7BATKVM-Secure contributors
  * SPDX-License-Identifier: Apache-2.0
  *
- * Board wiring. The pins live in Kconfig (menuconfig -> ESP-KVM -> Board pins,
+ * Board wiring. The pins live in Kconfig (menuconfig -> K7BATKVM-Secure -> Board pins,
  * and Network for Ethernet) with the Waveshare ESP32-P4-ETH values as defaults,
  * so porting to another ESP32-P4 board is a menuconfig edit rather than a code
  * change. This header only gives those Kconfig values their in-code names; the

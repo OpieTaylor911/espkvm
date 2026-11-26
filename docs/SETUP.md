@@ -15,10 +15,10 @@ runs neither the WebSocket channel nor the H.264 decoder.
 
 To clear the warning for good, trust the device's CA once. Download it from
 **Settings -> Security -> Download CA certificate**, or from
-`http://espkvm.local/cert.pem` - that one is served in the clear, so you can
+`http://k7batkvm-secure.local/cert.pem` - that one is served in the clear, so you can
 fetch it before trusting anything. Import it into your operating system or
 browser as a **trusted authority**, not under "your certificates". Then reach the
-device by name, at **https://espkvm.local**.
+device by name, at **https://k7batkvm-secure.local**.
 
 On a static IP the certificate names the address as well, so `https://<ip>` works
 once the CA is in. On DHCP, use the name.
@@ -56,14 +56,14 @@ yours, so no domain, DNS token or open port is needed. It renews after two
 thirds of the certificate's life, and retries after 1, 2, 4 and 8 hours if
 something fails. Progress and errors show in **Settings -> Security -> Device
 certificate**. The certificate is only served to browsers that ask for the
-tailnet name: `espkvm.local` and the IP addresses keep the device's own, and
+tailnet name: `k7batkvm-secure.local` and the IP addresses keep the device's own, and
 Let's Encrypt never issues for a private IP. The name ends up in public
 Certificate Transparency logs.
 
 ## IPv6
 
 The device is dual-stack. On a network that advertises IPv6 it takes an address
-there too, with nothing to configure, and `espkvm.local` resolves to it. From the
+there too, with nothing to configure, and `k7batkvm-secure.local` resolves to it. From the
 next restart the certificate names those addresses, so `https://[address]/` is
 trusted like the v4 one. There is a switch in **Settings -> Network -> IPv6**.
 

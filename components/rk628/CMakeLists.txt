@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and ESP-KVM contributors
+# SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and K7BATKVM-Secure contributors
 # SPDX-License-Identifier: Apache-2.0
 #
 # The RK628F/H bridge driver (Waveshare HDMI to CSI Adapter (B), Radxa 4K HDMI

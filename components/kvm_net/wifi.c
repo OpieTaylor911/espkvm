@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and ESP-KVM contributors
+ * SPDX-FileCopyrightText: 2026 Evgenij Spitsyn and K7BATKVM-Secure contributors
  * SPDX-License-Identifier: Apache-2.0
  *
  * WiFi on boards that carry an ESP32-C6 co-processor. The ESP32-P4 has no radio
@@ -336,7 +336,7 @@ static void derive_ap_ssid(char *out, size_t len)
 {
     uint8_t mac[6] = {0};
     (void)esp_efuse_mac_get_default(mac);
-    snprintf(out, len, "ESP-KVM-%02x%02x", mac[4], mac[5]);
+    snprintf(out, len, "K7BATKVM-Secure-%02x%02x", mac[4], mac[5]);
 }
 
 /*

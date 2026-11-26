@@ -145,10 +145,10 @@ After flashing, connect:
 - **HDMI** from the target machine into the capture board,
 - the **MX1.25 OTG** cable to the target's USB port.
 
-Then open **https://espkvm.local/** and sign in as **admin / admin**. The console
+Then open **https://k7batkvm-secure.local/** and sign in as **admin / admin**. The console
 forces a password change before it will do anything else. The device is its own
 certificate authority, so the browser warns the first time; download and trust its
-CA (**Settings -> Security**, or `http://espkvm.local/cert.pem`) to clear the
+CA (**Settings -> Security**, or `http://k7batkvm-secure.local/cert.pem`) to clear the
 warning and unlock H.264 and keyboard/mouse (which need a trusted secure context).
 
 See the main [README](../README.md) for the rest.

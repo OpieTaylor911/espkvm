@@ -13,7 +13,7 @@ cable from that USB-C will ever reach the target. The other boards put the same
 port on USB-C or USB-A - see [Cables](BOARDS.md#cables).
 
 To check it from the device instead of by eye, open
-`https://espkvm.local/api/v1/system/usbprobe`. An empty trace means the target
+`https://k7batkvm-secure.local/api/v1/system/usbprobe`. An empty trace means the target
 has never seen the KVM at all, which is exactly what a cable in the serial port
 looks like.
 
